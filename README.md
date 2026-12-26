@@ -42,5 +42,10 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · MySQL · Prisma 6
 - Run `npm run db:generate && npm run db:migrate && npm run db:seed` on first deploy.
 - `npm run build` generates static FR/EN pages plus `sitemap.xml`, `robots.txt` and `/llms.txt`. Legacy URLs are redirected with permanent 301 rules in `src/lib/redirects.ts` / `src/middleware.ts`.
 - Verify before launch: all 301s, Lighthouse mobile, structured data (Rich Results / Schema validator), Search Console + Bing Webmaster Tools sitemap submission, and consent-aware analytics.
-- The admin CRUD panel and DB-backed content editing are the next implementation step (schema and seed are ready). Prices/terms marked “Sur devis / TODO” should be completed by the owner in admin.
+## Admin panel
+
+- URL: `/admin/login` (protected by signed HttpOnly cookie + rate-limited login).
+- Set `ADMIN_JWT_SECRET` and either `ADMIN_EMAIL` + `ADMIN_PASSWORD_HASH`, or create an `AdminUser` row in DB.
+- Generate a password hash: `node -e "require('bcryptjs').hash('YOUR_PASSWORD',12).then(console.log)"`
+- Current admin features: booking request list, tour/price/content/SEO editor (FR/EN). Publish only owner-verified reviews.
 

@@ -10,9 +10,27 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
+  if (normalized.startsWith("/admin")) {
+    const isLogin = normalized === "/admin/login";
+    const hasSession = Boolean(req.cookies.get("chtours_admin")?.value);
+    if (!isLogin && !hasSession) {
+      const url = req.nextUrl.clone();
+      url.pathname = "/admin/login";
+      url.searchParams.set("next", req.nextUrl.pathname);
+      return NextResponse.redirect(url);
+    }
+    if (isLogin && hasSession) {
+      const url = req.nextUrl.clone();
+      url.pathname = "/admin";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
+  }
+
   if (
     /^\/(fr|en)(\/|$)/.test(normalized) ||
-    /^\/(api|admin|_next)(\/|$)/.test(normalized) ||
+    /^\/(api|_next)(\/|$)/.test(normalized) ||
     /^\/(sitemap\.xml|robots\.txt|llms\.txt)$/.test(normalized)
   ) {
     return NextResponse.next();
