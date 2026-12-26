@@ -49,6 +49,7 @@ and ensure `public/` and `.next/static/` are available as Next standalone expect
 
 ## 4) Reverse proxy / HTTPS
 - Point the domain to the Node app (LiteSpeed/Nginx reverse proxy to `127.0.0.1:3000`).
+- Generic Nginx config: `deploy/nginx.chtoursmarrakech.conf` (adjust cert paths and app root).
 - Force HTTPS and HSTS.
 - Keep a static backup of the old site for 30 days.
 
