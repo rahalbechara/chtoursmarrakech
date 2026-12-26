@@ -1,0 +1,149 @@
+import { TOURS } from "@/content/tours.data";
+import type { Locale, TourData, TourType } from "@/content/types";
+
+export const CATEGORY_PATH: Record<TourType, string> = {
+  EXCURSION: "excursions",
+  CIRCUIT: "circuits",
+  ACTIVITY: "activities",
+  TRANSFER: "transfers",
+};
+
+export const SITE_FAQS = [
+  {
+    qFr: "Comment réserver avec CH Tours Marrakech ?",
+    qEn: "How do I book with CH Tours Marrakech?",
+    aFr: "Utilisez le formulaire de réservation, écrivez-nous à contact@chtoursmarrakech.com ou envoyez un message WhatsApp au +212 641295041. Nous confirmons les disponibilités et le devis avant votre voyage.",
+    aEn: "Use the booking form, email contact@chtoursmarrakech.com or send a WhatsApp message to +212 641295041. We confirm availability and the quote before your trip.",
+  },
+  {
+    qFr: "Êtes-vous disponibles 24h/24 et 7j/7 ?",
+    qEn: "Are you available 24/7?",
+    aFr: "Oui, notre service est disponible 24h/24 et 7j/7, y compris pour les accueils à l’aéroport Marrakech Menara et en gare.",
+    aEn: "Yes, our service is available 24/7, including airport and train station meet-and-greet in Marrakech.",
+  },
+  {
+    qFr: "Les prix affichés sont-ils par personne ou par groupe ?",
+    qEn: "Are the displayed prices per person or per group?",
+    aFr: "Chaque fiche indique clairement la base du tarif : par personne, par groupe (ou par véhicule) ou sur devis. Les frais de transfert ou options éventuels sont précisés sur la fiche.",
+    aEn: "Each tour page states the price basis clearly: per person, per group (or per vehicle), or on request. Any transfer fees or options are listed on the page.",
+  },
+  {
+    qFr: "Quelles sont les conditions d’annulation ?",
+    qEn: "What is the cancellation policy?",
+    aFr: "Pour les circuits, un acompte de 30 % est demandé au moment de la réservation et le solde le jour de l’activité avant le départ. Les conditions détaillées d’annulation sont à confirmer lors du devis.",
+    aEn: "For multi-day tours, a 30% deposit is requested at booking and the balance on the day of departure. Full cancellation terms are confirmed with your quote.",
+  },
+  {
+    qFr: "Proposez-vous des excursions privées et sur mesure ?",
+    qEn: "Do you offer private and tailor-made tours?",
+    aFr: "Oui. CH Tours Marrakech organise des transferts privés, des excursions d’une journée et des circuits sur mesure à travers le Maroc.",
+    aEn: "Yes. CH Tours Marrakech arranges private transfers, day trips and tailor-made tours across Morocco.",
+  },
+] as const;
+
+export function getTourBySlug(slug: string): TourData | undefined {
+  return TOURS.find((x) => x.slug === slug);
+}
+
+export function getTours(type?: TourType): TourData[] {
+  return type ? TOURS.filter((x) => x.type === type) : TOURS;
+}
+
+export function getRelatedTours(tour: TourData): TourData[] {
+  return tour.related
+    .map((slug) => getTourBySlug(slug))
+    .filter((x): x is TourData => Boolean(x))
+    .slice(0, 3);
+}
+
+export function tourPath(locale: Locale, tour: Pick<TourData, "type" | "slug">): string {
+  return `/${locale}/${CATEGORY_PATH[tour.type]}/${tour.slug}`;
+}
+
+export function listingPath(locale: Locale, type: TourType): string {
+  return `/${locale}/${CATEGORY_PATH[type]}`;
+}
+
+export function allTourPaths(): Array<{ locale: Locale; type: TourType; slug: string }> {
+  return TOURS.flatMap((tour) => [
+    { locale: "fr" as Locale, type: tour.type, slug: tour.slug },
+    { locale: "en" as Locale, type: tour.type, slug: tour.slug },
+  ]);
+}
+
+/** Optional MySQL override: populated by the admin panel when DATABASE_URL is configured. */
+export async function getToursFromDatabase(): Promise<TourData[] | null> {
+  if (!process.env.DATABASE_URL) return null;
+  try {
+    const { PrismaClient } = await import("@prisma/client");
+    const prisma = new PrismaClient();
+    const rows = await prisma.tour.findMany({
+      where: { included: true },
+      include: { translations: true, images: true, itinerary: true, faqs: true },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+    await prisma.$disconnect();
+    if (!rows.length) return null;
+    return rows.map((r) => {
+      const fr = r.translations.find((x) => x.locale === "fr");
+      const en = r.translations.find((x) => x.locale === "en");
+      const fallback = TOURS.find((x) => x.slug === r.slug);
+      const asArray = (v: unknown): string[] => Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+      return {
+        slug: r.slug,
+        type: r.type as TourType,
+        durationDays: r.durationDays ?? 1,
+        minPrice: r.minPrice === null ? null : Number(r.minPrice),
+        currency: "EUR",
+        priceBasis: (r.priceBasis as TourData["priceBasis"]) ?? "ON_REQUEST",
+        priceNoteFr: fallback?.priceNoteFr ?? null,
+        priceNoteEn: fallback?.priceNoteEn ?? null,
+        departurePointFr: r.departurePoint ?? fallback?.departurePointFr ?? "",
+        departurePointEn: r.departurePoint ?? fallback?.departurePointEn ?? "",
+        cancellationTermsFr: r.cancellationTerms ?? null,
+        cancellationTermsEn: r.cancellationTerms ?? null,
+        translations: {
+          fr: {
+            name: fr?.name ?? fallback?.translations.fr.name ?? r.slug,
+            summary: fr?.summary ?? "",
+            description: fr?.description.split("\n\n").filter(Boolean) ?? [],
+            inclusions: asArray(fr?.inclusions),
+            exclusions: asArray(fr?.exclusions),
+            faqs: fallback?.translations.fr.faqs ?? [],
+            seoTitle: fr?.seoTitle ?? fr?.name ?? r.slug,
+            seoDesc: fr?.seoDesc ?? fr?.summary ?? "",
+          },
+          en: {
+            name: en?.name ?? fallback?.translations.en.name ?? r.slug,
+            summary: en?.summary ?? "",
+            description: en?.description.split("\n\n").filter(Boolean) ?? [],
+            inclusions: asArray(en?.inclusions),
+            exclusions: asArray(en?.exclusions),
+            faqs: fallback?.translations.en.faqs ?? [],
+            seoTitle: en?.seoTitle ?? en?.name ?? r.slug,
+            seoDesc: en?.seoDesc ?? en?.summary ?? "",
+          },
+        },
+        itinerary: r.itinerary.map((d) => ({
+          day: d.day, titleFr: d.titleFr, titleEn: d.titleEn, bodyFr: d.bodyFr, bodyEn: d.bodyEn,
+        })),
+        images: r.images.map((im) => ({
+          src: `/images/${im.filename}`, filename: im.filename,
+          altFr: im.altFr, altEn: im.altEn, isPrimary: im.isPrimary,
+        })),
+        related: fallback?.related ?? [],
+      };
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function loadTours(): Promise<TourData[]> {
+  return (await getToursFromDatabase()) ?? TOURS;
+}
+
+export async function loadTour(slug: string): Promise<TourData | undefined> {
+  const tours = await loadTours();
+  return tours.find((x) => x.slug === slug);
+}

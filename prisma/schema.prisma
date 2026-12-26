@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum TourType {
+  EXCURSION
+  CIRCUIT
+  ACTIVITY
+  TRANSFER
+}
+
+enum PriceBasis {
+  PER_PERSON
+  PER_GROUP
+  ON_REQUEST
+}
+
+model Tour {
+  id                Int      @id @default(autoincrement())
+  slug              String   @unique
+  type              TourType
+  durationDays      Int?
+  minPrice          Decimal? @db.Decimal(10, 2)
+  currency          String   @default("EUR")
+  priceBasis        PriceBasis?
+  departurePoint    String?  @db.Text
+  cancellationTerms String?  @db.Text
+  included          Boolean  @default(true)
+  sortOrder         Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  translations    TourTranslation[]
+  images          TourImage[]
+  itinerary       ItineraryDay[]
+  faqs            Faq[]
+  reviews         Review[]
+  bookingRequests BookingRequest[]
+}
+
+model TourTranslation {
+  id          Int    @id @default(autoincrement())
+  tourId      Int
+  locale      String
+  name        String
+  summary     String @db.Text
+  description String @db.Text
+  inclusions  Json?
+  exclusions  Json?
+  highlights  Json?
+  priceDetails Json?
+  seoTitle    String?
+  seoDesc     String?
+  ogImage     String?
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@unique([tourId, locale])
+}
+
+model TourImage {
+  id        Int     @id @default(autoincrement())
+  tourId    Int
+  filename  String
+  altFr     String
+  altEn     String
+  width     Int     @default(1200)
+  height    Int     @default(800)
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+}
+
+model ItineraryDay {
+  id      Int    @id @default(autoincrement())
+  tourId  Int
+  day     Int
+  titleFr String
+  titleEn String
+  bodyFr  String @db.Text
+  bodyEn  String @db.Text
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@unique([tourId, day])
+}
+
+model Faq {
+  id         Int    @id @default(autoincrement())
+  tourId     Int?
+  questionFr String
+  questionEn String
+  answerFr   String @db.Text
+  answerEn   String @db.Text
+  sortOrder  Int    @default(0)
+
+  tour Tour? @relation(fields: [tourId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id          Int      @id @default(autoincrement())
+  tourId      Int?
+  author      String
+  rating      Int?
+  body        String   @db.Text
+  source      String
+  sourceUrl   String?
+  verifiedAt  DateTime
+  verifiedBy  String
+  isPublished Boolean  @default(false)
+
+  tour Tour? @relation(fields: [tourId], references: [id], onDelete: SetNull)
+}
+
+model BookingRequest {
+  id          Int       @id @default(autoincrement())
+  tourId      Int?
+  locale      String    @default("fr")
+  name        String
+  email       String
+  phone       String?
+  travelDate  DateTime?
+  travellers  Int       @default(1)
+  pickupPoint String
+  message     String?   @db.Text
+  status      String    @default("NEW")
+  createdAt   DateTime  @default(now())
+  consentAt   DateTime?
+
+  tour Tour? @relation(fields: [tourId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model SiteSettings {
+  id           Int     @id @default(1)
+  brand        String
+  phone        String
+  whatsapp     String
+  email        String
+  address      String
+  hoursFr      String
+  hoursEn      String
+  tripAdvisor  String?
+  latitude     String?
+  longitude    String?
+  updatedAt    DateTime @updatedAt
+}
+
+model Redirect {
+  id       Int    @id @default(autoincrement())
+  fromPath String @unique
+  toPath   String
+  status   Int    @default(301)
+}
