@@ -4,6 +4,7 @@ import "@/app/globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ConsentAnalytics } from "@/components/ConsentAnalytics";
+import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 import { jsonLd } from "@/lib/seo";
 import { travelAgencyJsonLd } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
@@ -43,6 +44,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <main id="main" className="flex-1">{children}</main>
         <Footer locale={l} />
         <ConsentAnalytics locale={l} />
+        <AnalyticsEvents />
       </body>
     </html>
   );

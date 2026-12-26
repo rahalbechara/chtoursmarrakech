@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { t, whatsappUrl } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 import type { Locale } from "@/content/types";
 
 export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ slug: string; name: string }> }) {
@@ -42,6 +43,7 @@ export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ 
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || t0.error);
       setStatus("sent");
+      trackEvent("booking_submit", { locale, status: "success", tourSlug: payload.tourSlug || undefined });
       setWaLink(body.whatsappUrl || "");
       setMessage(locale === "fr"
         ? "Votre demande a bien été enregistrée. Nous vous répondrons rapidement ; vous pouvez aussi nous écrire sur WhatsApp."
