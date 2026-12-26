@@ -35,4 +35,12 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · MySQL · Prisma 6
 
 `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `db:generate`, `db:migrate`, `db:seed`, `images:optimize`.
 
-> Full deployment, editing, SEO and tracking documentation is added in Phase 2 and finalised before launch.
+## Deployment notes
+
+- Set all values in `.env.local` (never commit secrets). Rotate the database password that was shared during planning before going live.
+- Booking emails go to `contact@chtoursmarrakech.com` via Hostinger SMTP (`smtp.hostinger.com`, port `465`, SSL). The sender mailbox must exist and the password must be set in `SMTP_PASS`.
+- Run `npm run db:generate && npm run db:migrate && npm run db:seed` on first deploy.
+- `npm run build` generates static FR/EN pages plus `sitemap.xml`, `robots.txt` and `/llms.txt`. Legacy URLs are redirected with permanent 301 rules in `src/lib/redirects.ts` / `src/middleware.ts`.
+- Verify before launch: all 301s, Lighthouse mobile, structured data (Rich Results / Schema validator), Search Console + Bing Webmaster Tools sitemap submission, and consent-aware analytics.
+- The admin CRUD panel and DB-backed content editing are the next implementation step (schema and seed are ready). Prices/terms marked “Sur devis / TODO” should be completed by the owner in admin.
+

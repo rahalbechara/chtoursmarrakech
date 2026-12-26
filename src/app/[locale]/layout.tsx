@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import "@/app/globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { ConsentAnalytics } from "@/components/ConsentAnalytics";
+import { jsonLd } from "@/lib/seo";
+import { travelAgencyJsonLd } from "@/lib/jsonld";
+import { SITE } from "@/lib/site";
+import type { Locale } from "@/content/types";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ locale: "fr" }, { locale: "en" }];
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (locale !== "fr" && locale !== "en") return {};
+  return {
+    metadataBase: new URL(SITE.url),
+    title: {
+      default: locale === "fr"
+        ? "CH Tours Marrakech — Transferts, excursions & circuits privés"
+        : "CH Tours Marrakech — Private Transfers, Day Trips & Tours",
+      template: `%s`,
+    },
+    applicationName: SITE.brand,
+    referrer: "strict-origin-when-cross-origin",
+  };
+}
+
+export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (locale !== "fr" && locale !== "en") notFound();
+  const l = locale as Locale;
+  return (
+    <html lang={l}>
+      <body className="flex min-h-screen flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(travelAgencyJsonLd()) }} />
+        <Header locale={l} />
+        <main id="main" className="flex-1">{children}</main>
+        <Footer locale={l} />
+        <ConsentAnalytics locale={l} />
+      </body>
+    </html>
+  );
+}

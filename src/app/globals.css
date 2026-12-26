@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta: #9c4326;
+  --color-terracotta-dark: #7c321a;
+  --color-sand: #f6f1e8;
+  --color-sand-dark: #e9decc;
+  --color-indigo-deep: #1e2b3a;
+  --color-olive: #4b5d3a;
+  --color-ink: #26211d;
+  --color-muted: #5f574e;
+  --font-display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-indigo-deep);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-indigo-deep);
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-terracotta px-5 py-3 font-semibold text-white transition hover:bg-terracotta-dark;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-indigo-deep bg-white px-5 py-3 font-semibold text-indigo-deep transition hover:bg-sand;
+  }
+  .card {
+    @apply overflow-hidden rounded-xl border border-sand-dark bg-white shadow-sm transition hover:shadow-md;
+  }
+  .prose-local p {
+    @apply mb-4 text-muted;
+  }
+}

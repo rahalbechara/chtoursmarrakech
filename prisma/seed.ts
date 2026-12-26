@@ -1,5 +1,4 @@
-import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcryptjs";
+import { Prisma, PrismaClient } from "@prisma/client";
 import { TOURS } from "../src/content/tours.data";
 import { SITE } from "../src/lib/site";
 import { REDIRECTS } from "../src/lib/redirects";
@@ -43,7 +42,7 @@ async function main() {
           description: tr.description.join("\n\n"),
           inclusions: tr.inclusions,
           exclusions: tr.exclusions,
-          priceDetails: (locale === "fr" ? tour.priceTableFr : tour.priceTableEn) ?? null,
+          priceDetails: (locale === "fr" ? tour.priceTableFr : tour.priceTableEn) ?? Prisma.JsonNull,
           seoTitle: tr.seoTitle,
           seoDesc: tr.seoDesc,
         },
@@ -55,7 +54,7 @@ async function main() {
           description: tr.description.join("\n\n"),
           inclusions: tr.inclusions,
           exclusions: tr.exclusions,
-          priceDetails: (locale === "fr" ? tour.priceTableFr : tour.priceTableEn) ?? null,
+          priceDetails: (locale === "fr" ? tour.priceTableFr : tour.priceTableEn) ?? Prisma.JsonNull,
           seoTitle: tr.seoTitle,
           seoDesc: tr.seoDesc,
         },
