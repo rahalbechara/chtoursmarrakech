@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     applicationName: SITE.brand,
     referrer: "strict-origin-when-cross-origin",
+    icons: { icon: "/favicon.ico" },
   };
 }
 
