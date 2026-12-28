@@ -34,10 +34,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const isRtl = locale === "ar";
   if (locale !== "fr" && locale !== "en") notFound();
   const l = locale as Locale;
   return (
-    <html lang={l}>
+    <html lang={l} dir={isRtl ? "rtl" : "ltr"}>
       <body className="flex min-h-screen flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(travelAgencyJsonLd()) }} />
         <Header locale={l} />
