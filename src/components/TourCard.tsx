@@ -6,7 +6,7 @@ import type { Locale, TourData } from "@/content/types";
 
 export function TourCard({ tour, locale, priority = false }: { tour: TourData; locale: Locale; priority?: boolean }) {
   const t0 = t(locale);
-  const tr = (locale === "fr" || locale === "en") ? tour.translations[locale] : tour.translations.en;
+  const tr = tour.translations[locale];
   const hero = tour.images.find((i) => i.isPrimary) || tour.images[0];
   const duration = tour.durationDays === 1
     ? (tr.summary && tour.type === "EXCURSION" ? t0.fullDay : t0.day)
@@ -18,7 +18,7 @@ export function TourCard({ tour, locale, priority = false }: { tour: TourData; l
         <Link href={tourPath(locale, tour)} className="relative block aspect-[3/2] overflow-hidden bg-sand-dark">
           <Image
             src={`/images/${hero.filename}`}
-            alt={locale === "fr" ? hero.altFr : hero.altEn}
+            alt={locale === "fr" ? hero.altFr : locale === "en" ? hero.altEn : locale === "it" ? hero.altIt : locale === "es" ? hero.altEs : hero.altAr}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             priority={priority}

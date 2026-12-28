@@ -28,7 +28,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const t0 = t(l);
-  const tours = (await loadTours()).map((x) => ({ slug: x.slug, name: (l === "fr" || l === "en") ? x.translations[l].name : x.translations.en.name }));
+  const tours = (await loadTours()).map((x) => ({ slug: x.slug, name: x.translations[l].name }));
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd([

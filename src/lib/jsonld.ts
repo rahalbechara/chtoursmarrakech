@@ -38,7 +38,7 @@ export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
 }
 
 export function tourJsonLd(tour: TourData, locale: Locale) {
-  const tr = (locale === "fr" || locale === "en") ? tour.translations[locale] : tour.translations.en;
+  const tr = tour.translations[locale];
   const url = `${SITE.url}${tourPath(locale, tour)}`;
   const base = {
     "@context": "https://schema.org",
@@ -57,7 +57,7 @@ export function tourJsonLd(tour: TourData, locale: Locale) {
         priceCurrency: tour.currency,
         availability: "https://schema.org/InStock",
         url,
-        description: locale === "fr" ? tour.priceNoteFr ?? undefined : tour.priceNoteEn ?? undefined,
+        description: (locale === "fr" ? tour.priceNoteFr : locale === "en" ? tour.priceNoteEn : locale === "it" ? tour.priceNoteIt : locale === "es" ? tour.priceNoteEs : tour.priceNoteAr) ?? undefined,
       }
     : undefined;
   return {
@@ -69,8 +69,8 @@ export function tourJsonLd(tour: TourData, locale: Locale) {
           name: tr.name,
           itineraryItem: tour.itinerary.map((d) => ({
             "@type": "TouristTrip",
-            name: locale === "fr" ? d.titleFr : d.titleEn,
-            description: locale === "fr" ? d.bodyFr : d.bodyEn,
+            name: locale === "fr" ? d.titleFr : locale === "en" ? d.titleEn : locale === "it" ? d.titleIt : locale === "es" ? d.titleEs : d.titleAr,
+            description: locale === "fr" ? d.bodyFr : locale === "en" ? d.bodyEn : locale === "it" ? d.bodyIt : locale === "es" ? d.bodyEs : d.bodyAr,
           })),
         }
       : undefined,

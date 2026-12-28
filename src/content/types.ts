@@ -29,6 +29,9 @@ export interface TourImageData {
   filename: string;
   altFr: string;
   altEn: string;
+  altIt: string;
+  altEs: string;
+  altAr: string;
   isPrimary: boolean;
 }
 
@@ -36,8 +39,14 @@ export interface ItineraryDayData {
   day: number;
   titleFr: string;
   titleEn: string;
+  titleIt: string;
+  titleEs: string;
+  titleAr: string;
   bodyFr: string;
   bodyEn: string;
+  bodyIt: string;
+  bodyEs: string;
+  bodyAr: string;
 }
 
 export interface TourData {
@@ -49,14 +58,26 @@ export interface TourData {
   priceBasis: PriceBasis;
   priceNoteFr: string | null;
   priceNoteEn: string | null;
+  priceNoteIt: string | null;
+  priceNoteEs: string | null;
+  priceNoteAr: string | null;
   departurePointFr: string;
   departurePointEn: string;
+  departurePointIt: string;
+  departurePointEs: string;
+  departurePointAr: string;
   cancellationTermsFr: string | null;
   cancellationTermsEn: string | null;
+  cancellationTermsIt: string | null;
+  cancellationTermsEs: string | null;
+  cancellationTermsAr: string | null;
   priceTableFr?: string[][];
   priceTableEn?: string[][];
+  priceTableIt?: string[][];
+  priceTableEs?: string[][];
+  priceTableAr?: string[][];
   todo?: string;
-  translations: { fr: TourTranslationData; en: TourTranslationData };
+  translations: { fr: TourTranslationData; en: TourTranslationData; it: TourTranslationData; es: TourTranslationData; ar: TourTranslationData };
   itinerary: ItineraryDayData[];
   images: TourImageData[];
   related: string[];

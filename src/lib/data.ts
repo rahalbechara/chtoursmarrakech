@@ -95,10 +95,24 @@ export async function getToursFromDatabase(): Promise<TourData[] | null> {
         priceBasis: (r.priceBasis as TourData["priceBasis"]) ?? "ON_REQUEST",
         priceNoteFr: fallback?.priceNoteFr ?? null,
         priceNoteEn: fallback?.priceNoteEn ?? null,
+        priceNoteIt: fallback?.priceNoteIt ?? fallback?.priceNoteEn ?? null,
+        priceNoteEs: fallback?.priceNoteEs ?? fallback?.priceNoteEn ?? null,
+        priceNoteAr: fallback?.priceNoteAr ?? fallback?.priceNoteEn ?? null,
         departurePointFr: r.departurePoint ?? fallback?.departurePointFr ?? "",
         departurePointEn: r.departurePoint ?? fallback?.departurePointEn ?? "",
+        departurePointIt: fallback?.departurePointIt ?? r.departurePoint ?? fallback?.departurePointEn ?? "",
+        departurePointEs: fallback?.departurePointEs ?? r.departurePoint ?? fallback?.departurePointEn ?? "",
+        departurePointAr: fallback?.departurePointAr ?? r.departurePoint ?? fallback?.departurePointEn ?? "",
         cancellationTermsFr: r.cancellationTerms ?? null,
         cancellationTermsEn: r.cancellationTerms ?? null,
+        cancellationTermsIt: fallback?.cancellationTermsIt ?? null,
+        cancellationTermsEs: fallback?.cancellationTermsEs ?? null,
+        cancellationTermsAr: fallback?.cancellationTermsAr ?? null,
+        priceTableFr: fallback?.priceTableFr,
+        priceTableEn: fallback?.priceTableEn,
+        priceTableIt: fallback?.priceTableIt ?? fallback?.priceTableEn,
+        priceTableEs: fallback?.priceTableEs ?? fallback?.priceTableEn,
+        priceTableAr: fallback?.priceTableAr ?? fallback?.priceTableEn,
         translations: {
           fr: {
             name: fr?.name ?? fallback?.translations.fr.name ?? r.slug,
@@ -120,14 +134,25 @@ export async function getToursFromDatabase(): Promise<TourData[] | null> {
             seoTitle: en?.seoTitle ?? en?.name ?? r.slug,
             seoDesc: en?.seoDesc ?? en?.summary ?? "",
           },
+          it: fallback?.translations.it ?? fallback?.translations.en ?? { name: r.slug, summary: "", description: [], inclusions: [], exclusions: [], faqs: [], seoTitle: r.slug, seoDesc: "" },
+          es: fallback?.translations.es ?? fallback?.translations.en ?? { name: r.slug, summary: "", description: [], inclusions: [], exclusions: [], faqs: [], seoTitle: r.slug, seoDesc: "" },
+          ar: fallback?.translations.ar ?? fallback?.translations.en ?? { name: r.slug, summary: "", description: [], inclusions: [], exclusions: [], faqs: [], seoTitle: r.slug, seoDesc: "" },
         },
-        itinerary: r.itinerary.map((d) => ({
-          day: d.day, titleFr: d.titleFr, titleEn: d.titleEn, bodyFr: d.bodyFr, bodyEn: d.bodyEn,
-        })),
-        images: r.images.map((im) => ({
-          src: `/images/${im.filename}`, filename: im.filename,
-          altFr: im.altFr, altEn: im.altEn, isPrimary: im.isPrimary,
-        })),
+        itinerary: r.itinerary.map((d, i) => {
+          const fb = fallback?.itinerary?.[i];
+          return {
+            day: d.day,
+            titleFr: d.titleFr, titleEn: d.titleEn, titleIt: fb?.titleIt ?? d.titleEn, titleEs: fb?.titleEs ?? d.titleEn, titleAr: fb?.titleAr ?? d.titleEn,
+            bodyFr: d.bodyFr, bodyEn: d.bodyEn, bodyIt: fb?.bodyIt ?? d.bodyEn, bodyEs: fb?.bodyEs ?? d.bodyEn, bodyAr: fb?.bodyAr ?? d.bodyEn,
+          };
+        }),
+        images: r.images.map((im) => {
+          const fb = fallback?.images.find((x) => x.filename === im.filename);
+          return {
+            src: `/images/${im.filename}`, filename: im.filename,
+            altFr: im.altFr, altEn: im.altEn, altIt: fb?.altIt ?? im.altEn, altEs: fb?.altEs ?? im.altEn, altAr: fb?.altAr ?? im.altEn, isPrimary: im.isPrimary,
+          };
+        }),
         related: fallback?.related ?? [],
       };
     });

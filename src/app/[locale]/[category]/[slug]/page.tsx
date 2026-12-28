@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const l = locale as Locale;
   const tour = await loadTour(slug);
   if (!tour || CATEGORY_PATH[tour.type] !== category) return {};
-  const tr = (l === "fr" || l === "en") ? tour.translations[l] : tour.translations.en;
+  const tr = tour.translations[l];
   return buildMetadata({
     locale: l,
     path: `/${category}/${slug}`,
@@ -41,17 +41,18 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
   if (!tour || CATEGORY_PATH[tour.type] !== category) notFound();
 
   const t0 = t(l);
-  const tr = (l === "fr" || l === "en") ? tour.translations[l] : tour.translations.en;
+  const tr = tour.translations[l];
   const otherIndex = (LOCALES.indexOf(l) + 1) % LOCALES.length;
   const other: Locale = LOCALES[otherIndex];
   const canonical = `${SITE.url}${tourPath(l, tour)}`;
+  const pick = <T,>(fr: T, en: T, it: T, es: T, ar: T) => l === "fr" ? fr : l === "en" ? en : l === "it" ? it : l === "es" ? es : ar;
   const faqs = [...tr.faqs, ...SITE_FAQS.slice(0, 2).map((f) => ({ q: l === "fr" ? f.qFr : f.qEn, a: l === "fr" ? f.aFr : f.aEn }))];
-  const priceTable = l === "fr" ? tour.priceTableFr : tour.priceTableEn;
+  const priceTable = pick(tour.priceTableFr, tour.priceTableEn, tour.priceTableIt, tour.priceTableEs, tour.priceTableAr);
   const related = tour.related.map((s) => getTours().find((x) => x.slug === s)).filter((x): x is TourData => Boolean(x));
   const durationLabel = tour.durationDays === 1 ? t0.fullDay : `${tour.durationDays} ${t0.days}`;
-  const departure = l === "fr" ? tour.departurePointFr : tour.departurePointEn;
-  const cancellation = l === "fr" ? tour.cancellationTermsFr : tour.cancellationTermsEn;
-  const priceNote = l === "fr" ? tour.priceNoteFr : tour.priceNoteEn;
+  const departure = pick(tour.departurePointFr, tour.departurePointEn, tour.departurePointIt, tour.departurePointEs, tour.departurePointAr);
+  const cancellation = pick(tour.cancellationTermsFr, tour.cancellationTermsEn, tour.cancellationTermsIt, tour.cancellationTermsEs, tour.cancellationTermsAr);
+  const priceNote = pick(tour.priceNoteFr, tour.priceNoteEn, tour.priceNoteIt, tour.priceNoteEs, tour.priceNoteAr);
 
   return (
     <>
@@ -89,7 +90,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
                 <div key={im.filename} className={`relative overflow-hidden rounded-xl bg-sand-dark ${i === 0 ? "aspect-[3/2] sm:col-span-2" : "aspect-[3/2]"}`}>
                   <Image
                     src={`/images/${im.filename}`}
-                    alt={l === "fr" ? im.altFr : im.altEn}
+                    alt={pick(im.altFr, im.altEn, im.altIt, im.altEs, im.altAr)}
                     fill
                     priority={i === 0}
                     sizes={i === 0 ? "(max-width: 1024px) 100vw, 70vw" : "(max-width: 640px) 100vw, 35vw"}
@@ -110,8 +111,8 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
               <ol className="mt-5 space-y-4">
                 {tour.itinerary.map((day) => (
                   <li key={day.day} className="card p-5">
-                    <h3 className="text-lg font-bold">{l === "fr" ? day.titleFr : day.titleEn}</h3>
-                    <p className="mt-2 text-sm text-muted">{l === "fr" ? day.bodyFr : day.bodyEn}</p>
+                    <h3 className="text-lg font-bold">{pick(day.titleFr, day.titleEn, day.titleIt, day.titleEs, day.titleAr)}</h3>
+                    <p className="mt-2 text-sm text-muted">{pick(day.bodyFr, day.bodyEn, day.bodyIt, day.bodyEs, day.bodyAr)}</p>
                   </li>
                 ))}
               </ol>

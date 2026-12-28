@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
   }
 
   const tour = data.tourSlug ? getTourBySlug(data.tourSlug) : undefined;
-  const tourName = tour ? ((data.locale === "fr" || data.locale === "en") ? tour.translations[data.locale].name : tour.translations.en.name) : "";
+  const tourName = tour ? tour.translations[data.locale].name : "";
 
   let saved = false;
   if (process.env.DATABASE_URL) {
