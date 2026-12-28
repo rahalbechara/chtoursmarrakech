@@ -40,6 +40,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={l} dir={isRtl ? "rtl" : "ltr"}>
       <body className="flex min-h-screen flex-col">
+        <noscript>
+          <style>{`.reveal{opacity:1 !important; transform:none !important;}`}</style>
+        </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(travelAgencyJsonLd()) }} />
         <Header locale={l} />
         <main id="main" className="flex-1">{children}</main>
