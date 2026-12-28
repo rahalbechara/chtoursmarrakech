@@ -1,6 +1,12 @@
-export type Locale = "fr" | "en";
+export type Locale = "fr" | "en" | "it" | "es" | "ar";
 export type TourType = "EXCURSION" | "CIRCUIT" | "ACTIVITY" | "TRANSFER";
 export type PriceBasis = "PER_PERSON" | "PER_GROUP" | "ON_REQUEST";
+
+export const LOCALES: readonly Locale[] = ["fr", "en", "it", "es", "ar"];
+
+export function isLocale(value: string): value is Locale {
+  return (LOCALES as readonly string[]).includes(value);
+}
 
 export interface FaqItem {
   q: string;

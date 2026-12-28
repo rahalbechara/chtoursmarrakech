@@ -6,7 +6,7 @@ import { buildMetadata, jsonLd } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { t } from "@/lib/site";
 import { TourCard } from "@/components/TourCard";
-import type { Locale, TourType } from "@/content/types";
+import { isLocale, LOCALES, type Locale, type TourType } from "@/content/types";
 
 const CATEGORIES: Record<string, { type: TourType; fr: string; en: string; descFr: string; descEn: string }> = {
   excursions: { type: "EXCURSION", fr: "Excursions privées", en: "Private day trips", descFr: "Excursions d’une journée au départ de Marrakech, en transport privé.", descEn: "Private day trips from Marrakech in comfortable transport." },
@@ -16,7 +16,7 @@ const CATEGORIES: Record<string, { type: TourType; fr: string; en: string; descF
 };
 
 export async function generateStaticParams() {
-  return (["fr", "en"] as Locale[]).flatMap((locale) =>
+  return LOCALES.flatMap((locale) =>
     Object.keys(CATEGORIES).map((category) => ({ locale, category })),
   );
 }
@@ -24,7 +24,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; category: string }> }): Promise<Metadata> {
   const { locale, category } = await params;
   const c = CATEGORIES[category];
-  if (!c || (locale !== "fr" && locale !== "en")) return {};
+  if (!c || !isLocale(locale)) return {};
   const l = locale as Locale;
   return buildMetadata({
     locale: l,
@@ -42,7 +42,7 @@ export default async function CategoryPage({
   searchParams: Promise<{ duration?: string; maxPrice?: string }>;
 }) {
   const { locale, category } = await params;
-  if ((locale !== "fr" && locale !== "en") || !CATEGORIES[category]) notFound();
+  if (!isLocale(locale) || !CATEGORIES[category]) notFound();
   const l = locale as Locale;
   const c = CATEGORIES[category];
   const query = await searchParams;

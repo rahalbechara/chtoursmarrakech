@@ -9,15 +9,15 @@ import { SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
 import { TourCard } from "@/components/TourCard";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { HeroParallax } from "@/components/HeroParallax";
-import type { Locale } from "@/content/types";
+import { isLocale, LOCALES, type Locale } from "@/content/types";
 
 export async function generateStaticParams() {
-  return [{ locale: "fr" }, { locale: "en" }];
+  return LOCALES.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const l = (locale === "en" ? "en" : "fr") as Locale;
+  const l = locale as Locale;
   return buildMetadata({
     locale: l,
     path: "/",
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  if (locale !== "fr" && locale !== "en") notFound();
+  if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const t0 = t(l);
   const tours = await loadTours();

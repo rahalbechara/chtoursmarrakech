@@ -38,7 +38,7 @@ export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
 }
 
 export function tourJsonLd(tour: TourData, locale: Locale) {
-  const tr = tour.translations[locale];
+  const tr = (locale === "fr" || locale === "en") ? tour.translations[locale] : tour.translations.en;
   const url = `${SITE.url}${tourPath(locale, tour)}`;
   const base = {
     "@context": "https://schema.org",

@@ -5,15 +5,15 @@ import { SITE_FAQS } from "@/lib/data";
 import { buildMetadata, jsonLd } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { SITE, t } from "@/lib/site";
-import type { Locale } from "@/content/types";
+import { isLocale, LOCALES, type Locale } from "@/content/types";
 
 export async function generateStaticParams() {
-  return [{ locale: "fr" }, { locale: "en" }];
+  return LOCALES.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const l = (locale === "en" ? "en" : "fr") as Locale;
+  const l = locale as Locale;
   return buildMetadata({
     locale: l, path: "/faq",
     title: l === "fr" ? "Questions fréquentes | CH Tours Marrakech" : "Frequently Asked Questions | CH Tours Marrakech",
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function FaqPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  if (locale !== "fr" && locale !== "en") notFound();
+  if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const t0 = t(l);
   const faqs = SITE_FAQS.map((f) => ({ q: l === "fr" ? f.qFr : f.qEn, a: l === "fr" ? f.aFr : f.aEn }));

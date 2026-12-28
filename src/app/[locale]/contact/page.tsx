@@ -5,15 +5,15 @@ import { buildMetadata, jsonLd } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
 import { BookingForm } from "@/components/BookingForm";
-import type { Locale } from "@/content/types";
+import { isLocale, LOCALES, type Locale } from "@/content/types";
 
 export async function generateStaticParams() {
-  return [{ locale: "fr" }, { locale: "en" }];
+  return LOCALES.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const l = (locale === "en" ? "en" : "fr") as Locale;
+  const l = locale as Locale;
   return buildMetadata({
     locale: l, path: "/contact",
     title: l === "fr" ? "Contact & réservation | CH Tours Marrakech" : "Contact & Booking | CH Tours Marrakech",
@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  if (locale !== "fr" && locale !== "en") notFound();
+  if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const t0 = t(l);
-  const tours = (await loadTours()).map((x) => ({ slug: x.slug, name: x.translations[l].name }));
+  const tours = (await loadTours()).map((x) => ({ slug: x.slug, name: (l === "fr" || l === "en") ? x.translations[l].name : x.translations.en.name }));
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd([

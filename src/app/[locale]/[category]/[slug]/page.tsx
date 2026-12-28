@@ -7,22 +7,23 @@ import { buildMetadata, jsonLd } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd, tourJsonLd } from "@/lib/jsonld";
 import { priceLabel, SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
 import { TourCard } from "@/components/TourCard";
-import type { Locale, TourData } from "@/content/types";
+import { isLocale, LOCALES, type Locale, type TourData } from "@/content/types";
 
 export async function generateStaticParams() {
-  return getTours().flatMap((tour) => [
-    { locale: "fr", category: CATEGORY_PATH[tour.type], slug: tour.slug },
-    { locale: "en", category: CATEGORY_PATH[tour.type], slug: tour.slug },
-  ]);
+  return getTours().flatMap((tour) => LOCALES.map((locale) => ({
+    locale,
+    category: CATEGORY_PATH[tour.type],
+    slug: tour.slug,
+  })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; category: string; slug: string }> }): Promise<Metadata> {
   const { locale, category, slug } = await params;
-  if (locale !== "fr" && locale !== "en") return {};
+  if (!isLocale(locale)) return {};
   const l = locale as Locale;
   const tour = await loadTour(slug);
   if (!tour || CATEGORY_PATH[tour.type] !== category) return {};
-  const tr = tour.translations[l];
+  const tr = (l === "fr" || l === "en") ? tour.translations[l] : tour.translations.en;
   return buildMetadata({
     locale: l,
     path: `/${category}/${slug}`,
@@ -34,14 +35,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function TourDetailPage({ params }: { params: Promise<{ locale: string; category: string; slug: string }> }) {
   const { locale, category, slug } = await params;
-  if (locale !== "fr" && locale !== "en") notFound();
+  if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const tour = await loadTour(slug);
   if (!tour || CATEGORY_PATH[tour.type] !== category) notFound();
 
   const t0 = t(l);
-  const tr = tour.translations[l];
-  const other: Locale = l === "fr" ? "en" : "fr";
+  const tr = (l === "fr" || l === "en") ? tour.translations[l] : tour.translations.en;
+  const otherIndex = (LOCALES.indexOf(l) + 1) % LOCALES.length;
+  const other: Locale = LOCALES[otherIndex];
   const canonical = `${SITE.url}${tourPath(l, tour)}`;
   const faqs = [...tr.faqs, ...SITE_FAQS.slice(0, 2).map((f) => ({ q: l === "fr" ? f.qFr : f.qEn, a: l === "fr" ? f.aFr : f.aEn }))];
   const priceTable = l === "fr" ? tour.priceTableFr : tour.priceTableEn;
@@ -73,7 +75,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
             <a href={whatsappUrl(whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary">{t0.bookWhatsapp}</a>
             <Link href={`/${l}/contact?tour=${tour.slug}`} className="btn-secondary">{t0.book}</Link>
             <Link href={tourPath(other, tour)} hrefLang={other} className="text-sm font-semibold text-terracotta underline underline-offset-4">
-              {other === "en" ? "View in English" : "Voir en français"}
+              {other.toUpperCase()}
             </Link>
           </div>
         </div>

@@ -1,7 +1,8 @@
 import { z } from "zod";
+import { LOCALES } from "@/content/types";
 
 export const bookingSchema = z.object({
-  locale: z.enum(["fr", "en"]).default("fr"),
+  locale: z.enum(LOCALES).default("fr"),
   name: z.string().trim().min(2).max(120),
   email: z.email().max(180),
   phone: z.string().trim().max(40).optional().default(""),

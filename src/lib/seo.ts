@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "./site";
-import type { Locale } from "@/content/types";
+import { LOCALES, type Locale } from "@/content/types";
 
 export function buildMetadata(options: {
   locale: Locale;
@@ -19,8 +19,7 @@ export function buildMetadata(options: {
     alternates: {
       canonical: url,
       languages: {
-        fr: `${SITE.url}/fr${clean}`,
-        en: `${SITE.url}/en${clean}`,
+        ...Object.fromEntries(LOCALES.map((l) => [l, `${SITE.url}/${l}${clean}`])),
         "x-default": `${SITE.url}/fr${clean}`,
       },
     },
@@ -29,7 +28,7 @@ export function buildMetadata(options: {
       description,
       url,
       siteName: SITE.brand,
-      locale: locale === "fr" ? "fr_MA" : "en_US",
+      locale: locale === "fr" ? "fr_MA" : locale === "en" ? "en_US" : locale === "it" ? "it_IT" : locale === "es" ? "es_ES" : "ar",
       type: "website",
       images: image ? [{ url: `${SITE.url}${image}`, width: 1200, height: 800, alt: title }] : undefined,
     },

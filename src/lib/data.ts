@@ -1,5 +1,5 @@
 import { TOURS } from "@/content/tours.data";
-import type { Locale, TourData, TourType } from "@/content/types";
+import { LOCALES, type Locale, type TourData, type TourType } from "@/content/types";
 
 export const CATEGORY_PATH: Record<TourType, string> = {
   EXCURSION: "excursions",
@@ -65,10 +65,7 @@ export function listingPath(locale: Locale, type: TourType): string {
 }
 
 export function allTourPaths(): Array<{ locale: Locale; type: TourType; slug: string }> {
-  return TOURS.flatMap((tour) => [
-    { locale: "fr" as Locale, type: tour.type, slug: tour.slug },
-    { locale: "en" as Locale, type: tour.type, slug: tour.slug },
-  ]);
+  return TOURS.flatMap((tour) => LOCALES.map((locale) => ({ locale, type: tour.type, slug: tour.slug })));
 }
 
 /** Optional MySQL override: populated by the admin panel when DATABASE_URL is configured. */

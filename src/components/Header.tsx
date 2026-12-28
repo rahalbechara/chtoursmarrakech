@@ -6,12 +6,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
 import type { Locale } from "@/content/types";
+import { LOCALES } from "@/content/types";
 
 export function Header({ locale }: { locale: Locale }) {
   const t0 = t(locale);
   const pathname = usePathname() || `/${locale}`;
   const [open, setOpen] = useState(false);
-  const other: Locale = locale === "fr" ? "en" : "fr";
+  const otherIndex = (LOCALES.indexOf(locale) + 1) % LOCALES.length;
+  const other: Locale = LOCALES[otherIndex];
   const switchPath = pathname.replace(new RegExp(`^/${locale}`), `/${other}`) || `/${other}`;
   const nav = [
     { href: `/${locale}`, label: t0.home },
@@ -47,7 +49,7 @@ export function Header({ locale }: { locale: Locale }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href={switchPath} hrefLang={other} className="rounded-md border border-sand-dark px-2.5 py-2 text-xs font-semibold uppercase text-indigo-deep hover:bg-sand" aria-label={locale === "fr" ? "Switch to English" : "Passer en français"}>
+          <Link href={switchPath} hrefLang={other} className="rounded-md border border-sand-dark px-2.5 py-2 text-xs font-semibold uppercase text-indigo-deep hover:bg-sand" aria-label="Switch language">
             {other}
           </Link>
           <a href={whatsappUrl(whatsappBookingText(locale))} target="_blank" rel="noopener noreferrer" className="btn-primary hidden px-3 py-2 text-sm sm:inline-flex">
