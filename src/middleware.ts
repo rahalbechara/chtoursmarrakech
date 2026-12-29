@@ -29,7 +29,7 @@ export function middleware(req: NextRequest) {
   }
 
   if (
-    /^\/(fr|en)(\/|$)/.test(normalized) ||
+    /^\/(fr|en|it|es|ar)(\/|$)/.test(normalized) ||
     /^\/(api|_next)(\/|$)/.test(normalized) ||
     /^\/(sitemap\.xml|robots\.txt|llms\.txt)$/.test(normalized)
   ) {
@@ -43,5 +43,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|images/).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|images/|flags/).*)"],
 };

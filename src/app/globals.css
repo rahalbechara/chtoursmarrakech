@@ -3,9 +3,13 @@
 @theme {
   --color-terracotta: #9c4326;
   --color-terracotta-dark: #7c321a;
+  --color-clay: #c1653f;
+  --color-saffron: #d99b3c;
   --color-sand: #f6f1e8;
-  --color-sand-dark: #e9decc;
+  --color-plaster: #fcf9f3;
+  --color-sand-dark: #e6dac7;
   --color-indigo-deep: #1e2b3a;
+  --color-zellige: #24536b;
   --color-olive: #4b5d3a;
   --color-ink: #26211d;
   --color-muted: #5f574e;
@@ -22,7 +26,13 @@ html {
 }
 
 body {
-  background: var(--color-sand);
+  background-color: var(--color-sand);
+  /* Tadelakt / lime-plaster warmth, without any external texture asset */
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(217, 155, 60, 0.075), transparent 34%),
+    radial-gradient(circle at 88% 22%, rgba(156, 67, 38, 0.055), transparent 30%),
+    radial-gradient(circle at 50% 88%, rgba(36, 83, 107, 0.045), transparent 40%);
+  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-body);
   line-height: 1.65;
@@ -31,15 +41,16 @@ body {
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  line-height: 1.2;
+  line-height: 1.14;
   font-weight: 700;
   color: var(--color-indigo-deep);
+  letter-spacing: -0.015em;
 }
 
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
   outline: 3px solid var(--color-terracotta);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .skip-link {
@@ -60,47 +71,119 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .container-page {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
+
+  /* Editorial eyebrow: small-caps kicker with a saffron rule */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.24em] text-terracotta;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 1.75rem;
+    height: 2px;
+    background: var(--color-saffron);
+  }
+
+  /* Display heading with a hand-set terracotta underline */
+  .section-title {
+    @apply relative inline-block font-display text-3xl font-bold tracking-tight text-indigo-deep sm:text-4xl;
+  }
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 3.25rem;
+    height: 3px;
+    margin-top: 0.75rem;
+    background: linear-gradient(90deg, var(--color-terracotta) 0%, var(--color-saffron) 100%);
+    border-radius: 2px;
+  }
+  [dir="rtl"] .section-title::after {
+    background: linear-gradient(270deg, var(--color-terracotta) 0%, var(--color-saffron) 100%);
+  }
+
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-terracotta px-5 py-3 font-semibold text-white transition hover:bg-terracotta-dark;
+    @apply relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-[4px] border border-terracotta-dark bg-terracotta px-5 py-3 font-semibold text-white transition-colors duration-200 hover:bg-terracotta-dark;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.14) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
   }
   .btn-secondary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-indigo-deep bg-white px-5 py-3 font-semibold text-indigo-deep transition hover:bg-sand;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] border border-indigo-deep/80 bg-plaster px-5 py-3 font-semibold text-indigo-deep transition-colors duration-200 hover:border-terracotta hover:bg-white hover:text-terracotta;
   }
+
+  /* Tadelakt panel — hairline frame instead of generic elevated card */
   .card {
-    @apply overflow-hidden rounded-xl border border-sand-dark bg-white shadow-sm transition hover:shadow-md;
+    @apply relative overflow-hidden rounded-[6px] border border-sand-dark bg-plaster;
   }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--color-saffron), var(--color-terracotta));
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+
   .prose-local p {
     @apply mb-4 text-muted;
   }
 }
 
+/* Moroccan horseshoe / keyhole arch framing for photography */
+.arch-frame {
+  border-radius: 48% 48% 4px 4px / 22% 22% 4px 4px;
+  overflow: hidden;
+  position: relative;
+}
+.arch-frame::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Circular brand stamp */
+.seal-badge {
+  background: var(--color-saffron);
+  color: var(--color-indigo-deep);
+  border: 1px solid rgba(30, 43, 58, 0.25);
+  box-shadow: 0 6px 20px rgba(30, 43, 58, 0.16);
+}
+
 /* Scroll-reveal (IntersectionObserver) */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 .reveal.visible {
   opacity: 1;
   transform: none;
 }
 
-/* Micro-interactions for cards and buttons */
+/* Tactile hover on cards: border & photo response, no generic bounce */
 .card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(30, 43, 58, 0.12);
-}
-
-.btn-primary,
-.btn-secondary {
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-.btn-primary:hover,
-.btn-secondary:hover {
-  transform: translateY(-2px);
+  border-color: rgba(156, 67, 38, 0.4);
+  box-shadow: 0 6px 22px rgba(30, 43, 58, 0.07);
 }
 
 /* RTL support (for Arabic) */
@@ -111,4 +194,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 [dir="rtl"] .container-page > * {
   margin-left: auto;
   margin-right: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .btn-primary::after { display: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

@@ -6,6 +6,7 @@ import { buildMetadata, jsonLd } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { t } from "@/lib/site";
 import { TourCard } from "@/components/TourCard";
+import { StarMark, ZelligeBand } from "@/components/Motifs";
 import { isLocale, LOCALES, type Locale, type TourType } from "@/content/types";
 
 type CatText = { type: TourType; fr: string; en: string; it: string; es: string; ar: string; descFr: string; descEn: string; descIt: string; descEs: string; descAr: string };
@@ -96,18 +97,22 @@ export default async function CategoryPage({
 
   return (
     <>
+      <ZelligeBand size="sm" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd([
         { name: t0.home, url: `${"https://chtoursmarrakech.com"}/${l}` },
         { name: catTitle(l, c), url: `https://chtoursmarrakech.com${base}` },
       ])) }} />
       {faqJsonLd(faqs) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd(faqs)) }} />}
-      <div className="border-b border-sand-dark bg-white">
-        <div className="container-page py-10">
-          <nav aria-label="Breadcrumb" className="mb-3 text-sm text-muted">
-            <Link href={`/${l}`} className="hover:underline">{t0.home}</Link> / <span>{catTitle(l, c)}</span>
+      <div className="relative overflow-hidden border-b border-sand-dark">
+        <div aria-hidden="true" className="pointer-events-none absolute -end-16 -top-16 h-64 w-64 rounded-full border border-terracotta/10" />
+        <div className="container-page relative py-10">
+          <nav aria-label="Breadcrumb" className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+            <Link href={`/${l}`} className="hover:text-terracotta">{t0.home}</Link>
+            <StarMark className="h-2.5 w-2.5 text-saffron" />
+            <span className="text-terracotta">{catTitle(l, c)}</span>
           </nav>
-          <h1 className="text-3xl font-bold sm:text-4xl">{catTitle(l, c)}</h1>
-          <p className="mt-3 max-w-2xl text-muted">{catDesc(l, c)}</p>
+          <h1 className="section-title text-4xl sm:text-5xl">{catTitle(l, c)}</h1>
+          <p className="mt-5 max-w-2xl text-muted">{catDesc(l, c)}</p>
         </div>
       </div>
 
@@ -133,7 +138,7 @@ export default async function CategoryPage({
               <option value="400">≤ 400 €</option>
             </select>
           </div>
-          <button type="submit" className="btn-primary min-h-11 px-5 py-2 text-sm">{{ fr: "Filtrer", en: "Filter", it: "Filtra", es: "Filtrar", ar: "تصفية" }[l]}</button>
+          <button type="submit" className="btn-primary min-h-11 px-5 py-2 text-sm"><StarMark className="h-3 w-3 text-saffron" />{{ fr: "Filtrer", en: "Filter", it: "Filtra", es: "Filtrar", ar: "تصفية" }[l]}</button>
           <Link href={base} className="text-sm font-semibold text-terracotta underline underline-offset-4">{t0.resetFilters}</Link>
         </form>
 

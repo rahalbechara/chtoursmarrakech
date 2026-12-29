@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { t, whatsappUrl } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import type { Locale } from "@/content/types";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 
 export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ slug: string; name: string }> }) {
   const t0 = t(locale);
@@ -116,7 +117,7 @@ export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ 
           {status === "sending" ? t0.loading : { fr: "Envoyer ma demande", en: "Send booking request", it: "Invia la richiesta", es: "Enviar solicitud", ar: "إرسال الطلب" }[locale]}
         </button>
         <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn-secondary text-sm">
-          WhatsApp
+          <WhatsAppIcon className="h-4 w-4" />WhatsApp
         </a>
       </div>
 

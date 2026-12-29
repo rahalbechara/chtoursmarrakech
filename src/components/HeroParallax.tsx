@@ -11,6 +11,7 @@ export function HeroParallax({ children }: HeroParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     function update() {
       const el = ref.current;

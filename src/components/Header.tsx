@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
 import type { Locale } from "@/content/types";
 import { LOCALES } from "@/content/types";
+import { StarMark, ZelligeBand } from "@/components/Motifs";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 
 const LANGUAGE_NAMES: Record<Locale, string> = {
   fr: "Français",
@@ -52,13 +54,18 @@ export function Header({ locale }: { locale: Locale }) {
   }, [langOpen]);
 
   return (
-    <header className="border-b border-sand-dark bg-white">
+    <>
+      <ZelligeBand size="sm" />
+      <header className="border-b border-sand-dark bg-plaster/95 backdrop-blur-sm">
       <a className="skip-link" href="#main">{t0.skipToContent}</a>
       <div className="container-page flex min-h-18 items-center justify-between gap-4 py-3">
         <Link href={`/${locale}`} className="flex items-center gap-3" aria-label={SITE.brand}>
           <Image src="/images/logo.webp" alt={SITE.brand} width={96} height={64} priority className="h-12 w-auto object-contain" />
-          <span className="font-display text-lg font-bold leading-tight text-indigo-deep sm:text-xl">
+          <span className="font-display text-lg font-bold leading-tight tracking-tight text-indigo-deep sm:text-xl">
             CH Tours<br className="sm:hidden" /> Marrakech
+            <span className="mt-0.5 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.28em] text-terracotta">
+              <StarMark className="h-2 w-2 text-saffron" />Marrakech · 24/7
+            </span>
           </span>
         </Link>
 
@@ -107,7 +114,7 @@ export function Header({ locale }: { locale: Locale }) {
             )}
           </div>
           <a href={whatsappUrl(whatsappBookingText(locale))} target="_blank" rel="noopener noreferrer" className="btn-primary hidden px-3 py-2 text-sm sm:inline-flex">
-            {t0.bookWhatsapp}
+            <WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}
           </a>
           <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-nav" aria-label={{ fr: "Ouvrir le menu", en: "Open menu", it: "Apri il menu", es: "Abrir menú", ar: "فتح القائمة" }[locale]} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-sand-dark text-indigo-deep lg:hidden">
             <span aria-hidden="true" className="text-xl">{open ? "✕" : "☰"}</span>
@@ -124,11 +131,12 @@ export function Header({ locale }: { locale: Locale }) {
               </Link>
             ))}
             <a href={whatsappUrl(whatsappBookingText(locale))} target="_blank" rel="noopener noreferrer" className="btn-primary mt-3">
-              {t0.bookWhatsapp}
+              <WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}
             </a>
           </div>
         </nav>
       )}
-    </header>
+      </header>
+    </>
   );
 }

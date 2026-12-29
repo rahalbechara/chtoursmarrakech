@@ -6,6 +6,8 @@ import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { addressLabel, SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
 import { BookingForm } from "@/components/BookingForm";
 import { isLocale, LOCALES, type Locale } from "@/content/types";
+import { ZelligeBand } from "@/components/Motifs";
+import { TripAdvisorOwl, WhatsAppIcon } from "@/components/BrandIcons";
 
 export async function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -32,14 +34,17 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const tours = (await loadTours()).map((x) => ({ slug: x.slug, name: x.translations[l].name }));
   return (
     <>
+      <ZelligeBand size="sm" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd([
         { name: t0.home, url: `${SITE.url}/${l}` },
         { name: t0.contact, url: `${SITE.url}/${l}/contact` },
       ])) }} />
-      <div className="border-b border-sand-dark bg-white">
-        <div className="container-page py-10">
-          <h1 className="text-3xl font-bold sm:text-4xl">{t0.contact}</h1>
-          <p className="mt-3 max-w-2xl text-muted">
+      <div className="relative overflow-hidden border-b border-sand-dark">
+        <div aria-hidden="true" className="pointer-events-none absolute -end-16 -top-16 h-64 w-64 rounded-full border border-terracotta/10" />
+        <div className="container-page relative py-10">
+          <p className="eyebrow">{SITE.brand} · {addressLabel(l)}</p>
+          <h1 className="section-title mt-3 text-4xl sm:text-5xl">{t0.contact}</h1>
+          <p className="mt-5 max-w-2xl text-muted">
             {{ fr: "Envoyez-nous votre demande : nous confirmons les disponibilités et le devis avant votre voyage. Vous pouvez aussi nous contacter directement sur WhatsApp.", en: "Send us your request: we confirm availability and your quote before your trip. You can also reach us directly on WhatsApp.", it: "Inviaci la tua richiesta: confermiamo disponibilità e preventivo prima del viaggio. Puoi anche contattarci direttamente su WhatsApp.", es: "Envíanos tu solicitud: confirmamos disponibilidad y presupuesto antes del viaje. También puedes contactarnos directamente por WhatsApp.", ar: "أرسل لنا طلبك: نؤكد التوفر وعرض السعر قبل رحلتك. يمكنك أيضاً التواصل معنا مباشرة عبر واتساب." }[l]}
           </p>
         </div>
@@ -47,16 +52,16 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <section className="container-page grid gap-10 py-10 lg:grid-cols-[1fr_300px]">
         <BookingForm locale={l} tours={tours} />
         <aside className="card h-fit p-6">
-          <h2 className="text-lg font-bold">{{ fr: "Coordonnées", en: "Contact details", it: "Contatti", es: "Datos de contacto", ar: "بيانات التواصل" }[l]}</h2>
+          <p className="eyebrow">{{ fr: "Coordonnées", en: "Contact details", it: "Contatti", es: "Datos de contacto", ar: "بيانات التواصل" }[l]}</p>
           <address className="mt-4 space-y-3 text-sm not-italic text-muted">
             <p><strong className="text-indigo-deep">{SITE.brand}</strong><br />{addressLabel(l)}</p>
             <p><a href={SITE.phoneHref} className="font-semibold text-terracotta hover:underline">{SITE.phone}</a></p>
             <p><a href={`mailto:${SITE.email}`} className="font-semibold text-terracotta hover:underline">{SITE.email}</a></p>
             <p>{{ fr: SITE.hoursFr, en: SITE.hoursEn, it: "Disponibile 24 ore su 24, 7 giorni su 7", es: "Disponible 24 horas al día, 7 días a la semana", ar: "متاح على مدار الساعة طوال أيام الأسبوع" }[l]}</p>
-            <p>⭐ {SITE.verifiedRating.value}/5 · {SITE.verifiedRating.count} {t0.reviews} — <a href={SITE.tripAdvisor} target="_blank" rel="noopener noreferrer" className="underline">TripAdvisor</a></p>
+            <p className="flex flex-wrap items-center gap-2"><TripAdvisorOwl className="h-6 w-6 shrink-0" /><span>{SITE.verifiedRating.value}/5 · {SITE.verifiedRating.count} {t0.reviews} — <a href={SITE.tripAdvisor} target="_blank" rel="noopener noreferrer" className="font-semibold text-terracotta underline">Tripadvisor</a></span></p>
           </address>
           <a href={whatsappUrl(whatsappBookingText(l))} target="_blank" rel="noopener noreferrer" className="btn-primary mt-5 w-full">
-            {t0.bookWhatsapp}
+            <WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}
           </a>
         </aside>
       </section>

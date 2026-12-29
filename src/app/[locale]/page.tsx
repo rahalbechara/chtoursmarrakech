@@ -9,6 +9,8 @@ import { addressLabel, SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/s
 import { TourCard } from "@/components/TourCard";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { HeroParallax } from "@/components/HeroParallax";
+import { OrnamentRule, SealBadge, StarMark, ZelligeBand } from "@/components/Motifs";
+import { TripAdvisorOwl, WhatsAppIcon } from "@/components/BrandIcons";
 import { isLocale, LOCALES, type Locale } from "@/content/types";
 
 export async function generateStaticParams() {
@@ -64,67 +66,109 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     q: l === "fr" ? f.qFr : l === "en" ? f.qEn : l === "it" ? f.qIt : l === "es" ? f.qEs : f.qAr,
     a: l === "fr" ? f.aFr : l === "en" ? f.aEn : l === "it" ? f.aIt : l === "es" ? f.aEs : f.aAr,
   }));
+  const services = [
+    [L.transferTitle, L.transferBody],
+    [L.benefitsTitle, L.benefitsBody],
+    [L.tripsTitle, L.tripsBody],
+    [L.pricingTitle, L.pricingBody],
+  ];
 
   return (
     <>
+      <ZelligeBand />
       {faqJsonLd(faqs) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd(faqs)) }} />}
-      <section className="border-b border-sand-dark bg-gradient-to-br from-sand via-white to-sand-dark">
-        <ScrollReveal className="container-page grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20">
+
+      {/* Editorial hero: arch-framed photography + brass seal */}
+      <section className="relative overflow-hidden border-b border-sand-dark">
+        <div aria-hidden="true" className="pointer-events-none absolute -end-24 -top-24 h-96 w-96 rounded-full border border-terracotta/10 sm:h-[30rem] sm:w-[30rem]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -end-16 -top-16 h-80 w-80 rounded-full border border-saffron/15 sm:h-[26rem] sm:w-[26rem]" />
+        <ScrollReveal className="container-page relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">{SITE.brand} · {addressLabel(l)}</p>
-            <h1 className="mt-4 text-4xl font-bold sm:text-5xl">{L.heroTitle}</h1>
-            <p className="mt-5 max-w-xl text-lg text-muted">{L.heroBody}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href={whatsappUrl(whatsappBookingText(l))} target="_blank" rel="noopener noreferrer" className="btn-primary">{t0.bookWhatsapp}</a>
+            <p className="eyebrow">{SITE.brand} · {addressLabel(l)}</p>
+            <h1 className="mt-5 max-w-2xl text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-[3.35rem]">
+              {L.heroTitle}
+            </h1>
+            <span aria-hidden="true" className="mt-6 block h-[3px] w-20 rounded-full bg-gradient-to-r from-terracotta via-saffron to-transparent" />
+            <p className="mt-6 max-w-xl text-base text-muted sm:text-lg">{L.heroBody}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={whatsappUrl(whatsappBookingText(l))} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                <WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}
+              </a>
               <Link href={`/${l}/contact`} className="btn-secondary">{t0.contact}</Link>
             </div>
-            <p className="mt-5 text-sm font-medium text-olive">
-              ⭐ {SITE.verifiedRating.value}/5 · {SITE.verifiedRating.count} {t0.reviews} — {t0.verifiedOnTripadvisor}
-            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-sand-dark pt-5 text-sm">
+              <span className="inline-flex items-center gap-2 font-semibold text-indigo-deep">
+                <StarMark className="h-4 w-4 text-saffron" />
+                {SITE.verifiedRating.value}/5 · {SITE.verifiedRating.count} {t0.reviews}
+              </span>
+              <span className="inline-flex items-center gap-2 text-muted"><TripAdvisorOwl className="h-5 w-5 shrink-0" />{t0.verifiedOnTripadvisor}</span>
+              <span className="hidden h-4 w-px bg-sand-dark sm:inline-block" />
+              <span className="inline-flex items-center gap-2 text-olive font-medium">
+                <StarMark className="h-3 w-3 text-olive" />{t0.hours}
+              </span>
+            </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
-            <HeroParallax>
-              {featured[0]?.images[0] && (
-                <Image
-                  src={`/images/${featured[0].images[0].filename}`}
-                  alt={l === "fr" ? featured[0].images[0].altFr : l === "en" ? featured[0].images[0].altEn : l === "it" ? featured[0].images[0].altIt : l === "es" ? featured[0].images[0].altEs : featured[0].images[0].altAr}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              )}
-            </HeroParallax>
+
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div className="relative aspect-[4/5] w-full">
+              <div aria-hidden="true" className="absolute inset-x-3 -bottom-3 top-3 rounded-t-[48%] border border-terracotta/25" />
+              <div className="arch-frame absolute inset-0 bg-sand-dark shadow-[0_18px_45px_rgba(30,43,58,0.14)]">
+                <HeroParallax>
+                  {featured[0]?.images[0] && (
+                    <Image
+                      src={`/images/${featured[0].images[0].filename}`}
+                      alt={l === "fr" ? featured[0].images[0].altFr : l === "en" ? featured[0].images[0].altEn : l === "it" ? featured[0].images[0].altIt : l === "es" ? featured[0].images[0].altEs : featured[0].images[0].altAr}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover scale-105"
+                    />
+                  )}
+                </HeroParallax>
+                <span aria-hidden="true" className="absolute bottom-4 start-4 text-saffron"><StarMark className="h-6 w-6" /></span>
+                <span aria-hidden="true" className="absolute bottom-4 end-4 text-white/80"><StarMark className="h-4 w-4" /></span>
+              </div>
+            </div>
+            <SealBadge className="absolute -bottom-5 -start-4 rotate-[-9deg] sm:-start-8" />
           </div>
         </ScrollReveal>
       </section>
 
       <section className="container-page py-14">
         <ScrollReveal>
-          <h2 className="text-2xl font-bold sm:text-3xl">{L.services}</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              [L.transferTitle, L.transferBody],
-              [L.benefitsTitle, L.benefitsBody],
-              [L.tripsTitle, L.tripsBody],
-              [L.pricingTitle, L.pricingBody],
-            ].map(([title, body]) => (
-              <div key={title} className="card p-5">
-                <h3 className="text-lg font-bold">{title}</h3>
-                <p className="mt-2 text-sm text-muted">{body}</p>
-              </div>
-            ))}
-          </div>
+          <p className="eyebrow">{L.services}</p>
+          <h2 className="section-title mt-3">{L.services}</h2>
         </ScrollReveal>
+        <div className="mt-10 grid gap-x-10 gap-y-0 border-y border-sand-dark sm:grid-cols-2">
+          {services.map(([title, body], i) => (
+            <ScrollReveal key={title} delay={i * 70}>
+              <div className="group flex gap-4 border-b border-sand-dark/80 py-7 sm:odd:pe-8 sm:even:ps-8 lg:odd:pe-12">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-terracotta/35 font-display text-sm font-bold text-terracotta transition-colors group-hover:border-terracotta group-hover:bg-terracotta group-hover:text-white">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="text-xl font-bold">{title}</h3>
+                  <p className="mt-2 text-sm text-muted">{body}</p>
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
+        </div>
+        <OrnamentRule className="mt-12" />
       </section>
 
       <section className="container-page py-6">
         <ScrollReveal>
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="text-2xl font-bold sm:text-3xl">{L.discover}</h2>
-            <Link href={`/${l}/excursions`} className="font-semibold text-terracotta underline underline-offset-4">{t0.viewTours} →</Link>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">{t0.excursions}</p>
+              <h2 className="section-title mt-3">{L.discover}</h2>
+            </div>
+            <Link href={`/${l}/excursions`} className="group inline-flex items-center gap-2 border-b border-terracotta pb-1 text-sm font-semibold text-terracotta hover:border-saffron">
+              {t0.viewTours}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
           </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {tours.filter((x) => x.type === "EXCURSION").slice(0, 6).map((tour, i) => (
               <TourCard key={tour.slug} tour={tour} locale={l} priority={i === 0} />
             ))}
@@ -132,38 +176,69 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </ScrollReveal>
       </section>
 
-      <section className="container-page py-10">
-        <ScrollReveal>
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="text-2xl font-bold sm:text-3xl">{L.activitiesTitle}</h2>
-            <Link href={`/${l}/activities`} className="font-semibold text-terracotta underline underline-offset-4">{t0.viewTours} →</Link>
+      {/* Deep-indigo craft band breaks the page rhythm */}
+      <div className="mt-14">
+        <ZelligeBand tone="dark" />
+        <div className="bg-indigo-deep text-sand">
+          <div className="container-page flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center">
+            <div className="flex items-center gap-4">
+              <StarMark className="h-8 w-8 shrink-0 text-saffron" />
+              <p className="font-display text-xl text-white sm:text-2xl">{L.benefitsTitle} · {SITE.brand}</p>
+            </div>
+            <a href={whatsappUrl(whatsappBookingText(l))} target="_blank" rel="noopener noreferrer" className="btn-primary bg-saffron text-indigo-deep hover:bg-[#c88b2d] border-saffron">
+              <WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}
+            </a>
           </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        </div>
+        <ZelligeBand tone="dark" />
+      </div>
+
+      <section className="container-page py-14">
+        <ScrollReveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">{t0.activities}</p>
+              <h2 className="section-title mt-3">{L.activitiesTitle}</h2>
+            </div>
+            <Link href={`/${l}/activities`} className="group inline-flex items-center gap-2 border-b border-terracotta pb-1 text-sm font-semibold text-terracotta hover:border-saffron">
+              {t0.viewTours}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+          <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {tours.filter((x) => x.type === "ACTIVITY").map((tour) => <TourCard key={tour.slug} tour={tour} locale={l} />)}
           </div>
         </ScrollReveal>
       </section>
 
-      <section className="container-page py-10">
+      <section className="container-page py-6">
         <ScrollReveal>
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="text-2xl font-bold sm:text-3xl">{L.circuitsTitle}</h2>
-            <Link href={`/${l}/circuits`} className="font-semibold text-terracotta underline underline-offset-4">{t0.viewTours} →</Link>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">{t0.circuits}</p>
+              <h2 className="section-title mt-3">{L.circuitsTitle}</h2>
+            </div>
+            <Link href={`/${l}/circuits`} className="group inline-flex items-center gap-2 border-b border-terracotta pb-1 text-sm font-semibold text-terracotta hover:border-saffron">
+              {t0.viewTours}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
           </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {tours.filter((x) => x.type === "CIRCUIT").map((tour) => <TourCard key={tour.slug} tour={tour} locale={l} />)}
           </div>
         </ScrollReveal>
       </section>
 
-      <section className="container-page py-10">
+      <section className="container-page py-14">
         <ScrollReveal>
-          <h2 className="text-2xl font-bold sm:text-3xl">{t0.faq}</h2>
-          <div className="mt-6 divide-y divide-sand-dark rounded-xl border border-sand-dark bg-white">
+          <p className="eyebrow">{t0.faq}</p>
+          <h2 className="section-title mt-3">{t0.faq}</h2>
+          <div className="mt-8 divide-y divide-sand-dark border-y border-sand-dark">
             {faqs.map((f) => (
-              <details key={f.q} className="p-5">
-                <summary className="cursor-pointer font-semibold text-indigo-deep">{f.q}</summary>
-                <p className="mt-3 text-sm text-muted">{f.a}</p>
+              <details key={f.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-indigo-deep marker:hidden">
+                  {f.q}
+                  <span aria-hidden="true" className="shrink-0 font-body text-xl font-normal text-terracotta transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 max-w-3xl text-sm text-muted">{f.a}</p>
               </details>
             ))}
           </div>

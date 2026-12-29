@@ -8,6 +8,8 @@ import { breadcrumbJsonLd, faqJsonLd, tourJsonLd } from "@/lib/jsonld";
 import { priceLabel, SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
 import { TourCard } from "@/components/TourCard";
 import { isLocale, LOCALES, type Locale, type TourData } from "@/content/types";
+import { OrnamentRule, StarMark, ZelligeBand } from "@/components/Motifs";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 
 export async function generateStaticParams() {
   return getTours().flatMap((tour) => LOCALES.map((locale) => ({
@@ -59,6 +61,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
 
   return (
     <>
+      <ZelligeBand size="sm" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(tourJsonLd(tour, l)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd([
         { name: t0.home, url: `${SITE.url}/${l}` },
@@ -67,18 +70,22 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
       ])) }} />
       {faqJsonLd(faqs) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd(faqs)) }} />}
 
-      <div className="border-b border-sand-dark bg-white">
-        <div className="container-page py-10">
-          <nav aria-label="Breadcrumb" className="mb-3 text-sm text-muted">
-            <Link href={`/${l}`} className="hover:underline">{t0.home}</Link> /{" "}
-            <Link href={`/${l}/${category}`} className="hover:underline">{category === "excursions" ? t0.excursions : category === "circuits" ? t0.circuits : category === "activities" ? t0.activities : t0.transfers}</Link> / <span>{tr.name}</span>
+      <div className="relative overflow-hidden border-b border-sand-dark">
+        <div aria-hidden="true" className="pointer-events-none absolute -end-20 -top-20 h-72 w-72 rounded-full border border-saffron/20" />
+        <div className="container-page relative py-10">
+          <nav aria-label="Breadcrumb" className="mb-5 inline-flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+            <Link href={`/${l}`} className="hover:text-terracotta">{t0.home}</Link>
+            <StarMark className="h-2.5 w-2.5 text-saffron" />
+            <Link href={`/${l}/${category}`} className="hover:text-terracotta">{category === "excursions" ? t0.excursions : category === "circuits" ? t0.circuits : category === "activities" ? t0.activities : t0.transfers}</Link>
+            <StarMark className="h-2.5 w-2.5 text-saffron" />
+            <span className="text-terracotta">{tr.name}</span>
           </nav>
-          <h1 className="max-w-4xl text-3xl font-bold sm:text-4xl">{tr.name}</h1>
-          <p className="mt-4 max-w-3xl text-lg text-muted">{tr.summary}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href={whatsappUrl(whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary">{t0.bookWhatsapp}</a>
+          <h1 className="max-w-4xl section-title text-3xl sm:text-5xl">{tr.name}</h1>
+          <p className="mt-6 max-w-3xl text-lg text-muted">{tr.summary}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a href={whatsappUrl(whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary"><WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}</a>
             <Link href={`/${l}/contact?tour=${tour.slug}`} className="btn-secondary">{t0.book}</Link>
-            <Link href={tourPath(other, tour)} hrefLang={other} className="text-sm font-semibold text-terracotta underline underline-offset-4">
+            <Link href={tourPath(other, tour)} hrefLang={other} className="text-xs font-bold uppercase tracking-widest text-terracotta underline underline-offset-4">
               {other.toUpperCase()}
             </Link>
           </div>
@@ -107,10 +114,12 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
           <div className="prose-local mt-10">
             {tr.description.map((p, i) => <p key={i}>{p}</p>)}
           </div>
+          <OrnamentRule className="my-8" />
 
           {tour.itinerary.length > 0 && (
             <section className="mt-10" aria-labelledby="itinerary-title">
-              <h2 id="itinerary-title" className="text-2xl font-bold">{t0.itinerary}</h2>
+              <p className="eyebrow">{t0.itinerary}</p>
+              <h2 id="itinerary-title" className="section-title mt-3 text-2xl">{t0.itinerary}</h2>
               <ol className="mt-5 space-y-4">
                 {tour.itinerary.map((day) => (
                   <li key={day.day} className="card p-5">
@@ -145,7 +154,8 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
 
           {priceTable && (
             <section className="mt-10" aria-labelledby="price-table-title">
-              <h2 id="price-table-title" className="text-2xl font-bold">{{ fr: "Tarifs par parcours et groupe", en: "Rates by course and group", it: "Tariffe per percorso e gruppo", es: "Tarifas por recorrido y grupo", ar: "الأسعار حسب المسار والمجموعة" }[l]}</h2>
+              <p className="eyebrow">{t0.price}</p>
+              <h2 id="price-table-title" className="section-title mt-3 text-2xl">{{ fr: "Tarifs par parcours et groupe", en: "Rates by course and group", it: "Tariffe per percorso e gruppo", es: "Tarifas por recorrido y grupo", ar: "الأسعار حسب المسار والمجموعة" }[l]}</h2>
               <div className="mt-4 overflow-x-auto rounded-xl border border-sand-dark bg-white">
                 <table className="w-full text-left text-sm">
                   <tbody>
@@ -161,11 +171,15 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
           )}
 
           <section className="mt-10" aria-labelledby="faq-title">
-            <h2 id="faq-title" className="text-2xl font-bold">{t0.faq}</h2>
-            <div className="mt-5 divide-y divide-sand-dark rounded-xl border border-sand-dark bg-white">
+            <p className="eyebrow">{t0.faq}</p>
+            <h2 id="faq-title" className="section-title mt-3 text-2xl">{t0.faq}</h2>
+            <div className="mt-6 divide-y divide-sand-dark border-y border-sand-dark">
               {faqs.map((f) => (
-                <details key={f.q} className="p-5">
-                  <summary className="cursor-pointer font-semibold text-indigo-deep">{f.q}</summary>
+                <details key={f.q} className="group py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold text-indigo-deep marker:hidden">
+                    {f.q}
+                    <span aria-hidden="true" className="shrink-0 font-body text-xl font-normal text-terracotta transition-transform group-open:rotate-45">+</span>
+                  </summary>
                   <p className="mt-3 text-sm text-muted">{f.a}</p>
                 </details>
               ))}
@@ -174,7 +188,8 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
 
           {related.length > 0 && (
             <section className="mt-12" aria-labelledby="related-title">
-              <h2 id="related-title" className="text-2xl font-bold">{t0.related}</h2>
+              <p className="eyebrow">{t0.related}</p>
+              <h2 id="related-title" className="section-title mt-3 text-2xl">{t0.related}</h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((x) => <TourCard key={x.slug} tour={x} locale={l} />)}
               </div>
@@ -192,7 +207,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
               <div><dt className="font-semibold text-indigo-deep">{t0.departure}</dt><dd className="text-muted">{departure}</dd></div>
               {cancellation && <div><dt className="font-semibold text-indigo-deep">{{ fr: "Paiement & conditions", en: "Payment & terms", it: "Pagamento e condizioni", es: "Pago y condiciones", ar: "الدفع والشروط" }[l]}</dt><dd className="text-muted">{cancellation}</dd></div>}
             </dl>
-            <a href={whatsappUrl(whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 w-full">{t0.bookWhatsapp}</a>
+            <a href={whatsappUrl(whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 w-full"><WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}</a>
             <Link href={`/${l}/contact?tour=${tour.slug}`} className="btn-secondary mt-3 w-full">{{ fr: "Formulaire de réservation", en: "Booking form", it: "Modulo di prenotazione", es: "Formulario de reserva", ar: "نموذج الحجز" }[l]}</Link>
             <p className="mt-4 text-xs text-muted">
               ⭐ {SITE.verifiedRating.value}/5 · {SITE.verifiedRating.count} {t0.reviews} — {t0.verifiedOnTripadvisor}
