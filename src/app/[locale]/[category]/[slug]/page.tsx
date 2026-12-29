@@ -46,7 +46,10 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
   const other: Locale = LOCALES[otherIndex];
   const canonical = `${SITE.url}${tourPath(l, tour)}`;
   const pick = <T,>(fr: T, en: T, it: T, es: T, ar: T) => l === "fr" ? fr : l === "en" ? en : l === "it" ? it : l === "es" ? es : ar;
-  const faqs = [...tr.faqs, ...SITE_FAQS.slice(0, 2).map((f) => ({ q: l === "fr" ? f.qFr : f.qEn, a: l === "fr" ? f.aFr : f.aEn }))];
+  const faqs = [...tr.faqs, ...SITE_FAQS.slice(0, 2).map((f) => ({
+    q: l === "fr" ? f.qFr : l === "en" ? f.qEn : l === "it" ? f.qIt : l === "es" ? f.qEs : f.qAr,
+    a: l === "fr" ? f.aFr : l === "en" ? f.aEn : l === "it" ? f.aIt : l === "es" ? f.aEs : f.aAr,
+  }))];
   const priceTable = pick(tour.priceTableFr, tour.priceTableEn, tour.priceTableIt, tour.priceTableEs, tour.priceTableAr);
   const related = tour.related.map((s) => getTours().find((x) => x.slug === s)).filter((x): x is TourData => Boolean(x));
   const durationLabel = tour.durationDays === 1 ? t0.fullDay : `${tour.durationDays} ${t0.days}`;
@@ -68,7 +71,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
         <div className="container-page py-10">
           <nav aria-label="Breadcrumb" className="mb-3 text-sm text-muted">
             <Link href={`/${l}`} className="hover:underline">{t0.home}</Link> /{" "}
-            <Link href={`/${l}/${category}`} className="hover:underline">{category}</Link> / <span>{tr.name}</span>
+            <Link href={`/${l}/${category}`} className="hover:underline">{category === "excursions" ? t0.excursions : category === "circuits" ? t0.circuits : category === "activities" ? t0.activities : t0.transfers}</Link> / <span>{tr.name}</span>
           </nav>
           <h1 className="max-w-4xl text-3xl font-bold sm:text-4xl">{tr.name}</h1>
           <p className="mt-4 max-w-3xl text-lg text-muted">{tr.summary}</p>
@@ -142,7 +145,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
 
           {priceTable && (
             <section className="mt-10" aria-labelledby="price-table-title">
-              <h2 id="price-table-title" className="text-2xl font-bold">{l === "fr" ? "Tarifs par parcours et groupe" : "Rates by course and group"}</h2>
+              <h2 id="price-table-title" className="text-2xl font-bold">{{ fr: "Tarifs par parcours et groupe", en: "Rates by course and group", it: "Tariffe per percorso e gruppo", es: "Tarifas por recorrido y grupo", ar: "الأسعار حسب المسار والمجموعة" }[l]}</h2>
               <div className="mt-4 overflow-x-auto rounded-xl border border-sand-dark bg-white">
                 <table className="w-full text-left text-sm">
                   <tbody>
@@ -187,10 +190,10 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
             <dl className="mt-5 space-y-3 border-t border-sand-dark pt-4 text-sm">
               <div><dt className="font-semibold text-indigo-deep">{t0.duration}</dt><dd className="text-muted">{durationLabel}</dd></div>
               <div><dt className="font-semibold text-indigo-deep">{t0.departure}</dt><dd className="text-muted">{departure}</dd></div>
-              {cancellation && <div><dt className="font-semibold text-indigo-deep">{l === "fr" ? "Paiement & conditions" : "Payment & terms"}</dt><dd className="text-muted">{cancellation}</dd></div>}
+              {cancellation && <div><dt className="font-semibold text-indigo-deep">{{ fr: "Paiement & conditions", en: "Payment & terms", it: "Pagamento e condizioni", es: "Pago y condiciones", ar: "الدفع والشروط" }[l]}</dt><dd className="text-muted">{cancellation}</dd></div>}
             </dl>
             <a href={whatsappUrl(whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 w-full">{t0.bookWhatsapp}</a>
-            <Link href={`/${l}/contact?tour=${tour.slug}`} className="btn-secondary mt-3 w-full">{l === "fr" ? "Formulaire de réservation" : "Booking form"}</Link>
+            <Link href={`/${l}/contact?tour=${tour.slug}`} className="btn-secondary mt-3 w-full">{{ fr: "Formulaire de réservation", en: "Booking form", it: "Modulo di prenotazione", es: "Formulario de reserva", ar: "نموذج الحجز" }[l]}</Link>
             <p className="mt-4 text-xs text-muted">
               ⭐ {SITE.verifiedRating.value}/5 · {SITE.verifiedRating.count} {t0.reviews} — {t0.verifiedOnTripadvisor}
             </p>

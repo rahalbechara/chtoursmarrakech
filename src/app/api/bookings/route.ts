@@ -94,9 +94,16 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const text = data.locale === "fr"
-    ? `Bonjour CH Tours Marrakech, demande de réservation de ${data.name} pour ${tourName || "un trajet / une excursion"} (${data.travellers} voyageur(s), date: ${data.travelDate || "à confirmer"}, prise en charge: ${data.pickupPoint}).`
-    : `Hello CH Tours Marrakech, booking request from ${data.name} for ${tourName || "a tour or transfer"} (${data.travellers} traveller(s), date: ${data.travelDate || "to confirm"}, pick-up: ${data.pickupPoint}).`;
+  const label = { fr: "un trajet / une excursion", en: "a tour or transfer", it: "un tour o un transfer", es: "un circuito o un traslado", ar: "رحلة أو خدمة نقل" }[data.locale];
+  const dateLabel = { fr: "à confirmer", en: "to confirm", it: "da confermare", es: "por confirmar", ar: "يُؤكد لاحقاً" }[data.locale];
+  const hello = { fr: "Bonjour", en: "Hello", it: "Buongiorno", es: "Hola", ar: "مرحباً" }[data.locale];
+  const requestWord = {
+    fr: "demande de réservation de", en: "booking request from", it: "richiesta di prenotazione di", es: "solicitud de reserva de", ar: "طلب حجز من",
+  }[data.locale];
+  const trav = { fr: "voyageur(s)", en: "traveller(s)", it: "viaggiatore/i", es: "viajero(s)", ar: "مسافر" }[data.locale];
+  const dateWord = { fr: "date", en: "date", it: "data", es: "fecha", ar: "التاريخ" }[data.locale];
+  const pickupWord = { fr: "prise en charge", en: "pick-up", it: "ritiro", es: "recogida", ar: "نقطة الاستلام" }[data.locale];
+  const text = `${hello} CH Tours Marrakech, ${requestWord} ${data.name} pour ${tourName || label} (${data.travellers} ${trav}, ${dateWord}: ${data.travelDate || dateLabel}, ${pickupWord}: ${data.pickupPoint}).`;
 
   return NextResponse.json({ ok: true, whatsappUrl: whatsappUrl(text) });
 }

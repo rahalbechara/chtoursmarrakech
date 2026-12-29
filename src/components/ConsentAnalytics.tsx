@@ -48,21 +48,19 @@ export function ConsentAnalytics({ locale }: { locale: Locale }) {
   return (
     <aside
       role="dialog"
-      aria-label={locale === "fr" ? "Préférences de confidentialité" : "Privacy preferences"}
+      aria-label={{ fr: "Préférences de confidentialité", en: "Privacy preferences", it: "Preferenze sulla privacy", es: "Preferencias de privacidad", ar: "إعدادات الخصوصية" }[locale]}
       className="fixed bottom-0 left-0 right-0 z-50 border-t border-sand-dark bg-white p-4 shadow-lg"
     >
       <div className="container-page flex flex-wrap items-center justify-between gap-4">
         <p className="max-w-2xl text-sm text-muted">
-          {locale === "fr"
-            ? "Nous utilisons des cookies de mesure d’audience uniquement avec votre accord. Vos données ne sont pas utilisées à des fins publicitaires."
-            : "We use analytics cookies only with your consent. Your data is not used for advertising."}
+          {{ fr: "Nous utilisons des cookies de mesure d’audience uniquement avec votre accord. Vos données ne sont pas utilisées à des fins publicitaires.", en: "We use analytics cookies only with your consent. Your data is not used for advertising.", it: "Utilizziamo cookie di analisi solo con il tuo consenso. I tuoi dati non vengono usati per la pubblicità.", es: "Usamos cookies de análisis solo con tu consentimiento. Tus datos no se utilizan para publicidad.", ar: "نستخدم ملفات تعريف الارتباط للتحليلات بموافقتك فقط. لا تُستخدم بياناتك لأغراض إعلانية." }[locale]}
         </p>
         <div className="flex gap-2">
           <button type="button" onClick={() => decide("denied")} className="btn-secondary min-h-10 px-4 py-2 text-sm">
-            {locale === "fr" ? "Refuser" : "Decline"}
+            {{ fr: "Refuser", en: "Decline", it: "Rifiuta", es: "Rechazar", ar: "رفض" }[locale]}
           </button>
           <button type="button" onClick={() => decide("accepted")} className="btn-primary min-h-10 px-4 py-2 text-sm">
-            {locale === "fr" ? "Accepter" : "Accept"}
+            {{ fr: "Accepter", en: "Accept", it: "Accetta", es: "Aceptar", ar: "قبول" }[locale]}
           </button>
         </div>
       </div>

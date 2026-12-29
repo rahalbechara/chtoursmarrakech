@@ -36,7 +36,7 @@ export function Header({ locale }: { locale: Locale }) {
           </span>
         </Link>
 
-        <nav aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"} className="hidden items-center gap-5 lg:flex">
+        <nav aria-label={{ fr: "Navigation principale", en: "Main navigation", it: "Navigazione principale", es: "Navegación principal", ar: "التنقل الرئيسي" }[locale]} className="hidden items-center gap-5 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -55,14 +55,14 @@ export function Header({ locale }: { locale: Locale }) {
           <a href={whatsappUrl(whatsappBookingText(locale))} target="_blank" rel="noopener noreferrer" className="btn-primary hidden px-3 py-2 text-sm sm:inline-flex">
             {t0.bookWhatsapp}
           </a>
-          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-nav" aria-label={locale === "fr" ? "Ouvrir le menu" : "Open menu"} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-sand-dark text-indigo-deep lg:hidden">
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-nav" aria-label={{ fr: "Ouvrir le menu", en: "Open menu", it: "Apri il menu", es: "Abrir menú", ar: "فتح القائمة" }[locale]} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-sand-dark text-indigo-deep lg:hidden">
             <span aria-hidden="true" className="text-xl">{open ? "✕" : "☰"}</span>
           </button>
         </div>
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label={locale === "fr" ? "Navigation mobile" : "Mobile navigation"} className="border-t border-sand-dark bg-white lg:hidden">
+        <nav id="mobile-nav" aria-label={{ fr: "Navigation mobile", en: "Mobile navigation", it: "Navigazione mobile", es: "Navegación móvil", ar: "تنقل الجوال" }[locale]} className="border-t border-sand-dark bg-white lg:hidden">
           <div className="container-page flex flex-col py-3">
             {nav.map((item) => (
               <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="min-h-11 flex items-center font-medium text-indigo-deep hover:text-terracotta">

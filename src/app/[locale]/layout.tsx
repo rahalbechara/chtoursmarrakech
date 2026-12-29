@@ -22,9 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     metadataBase: new URL(SITE.url),
     title: {
-      default: locale === "fr"
-        ? "CH Tours Marrakech — Transferts, excursions & circuits privés"
-        : "CH Tours Marrakech — Private Transfers, Day Trips & Tours",
+      default: { fr: "CH Tours Marrakech — Transferts, excursions & circuits privés", en: "CH Tours Marrakech — Private Transfers, Day Trips & Tours", it: "CH Tours Marrakech — Transfer, escursioni e tour privati", es: "CH Tours Marrakech — Traslados, excursiones y circuitos privados", ar: "CH Tours Marrakech — نقل خاص ورحلات يومية وجولات" }[locale],
       template: `%s`,
     },
     applicationName: SITE.brand,

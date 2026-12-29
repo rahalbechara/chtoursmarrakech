@@ -45,9 +45,7 @@ export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ 
       setStatus("sent");
       trackEvent("booking_submit", { locale, status: "success", tourSlug: payload.tourSlug || undefined });
       setWaLink(body.whatsappUrl || "");
-      setMessage(locale === "fr"
-        ? "Votre demande a bien été enregistrée. Nous vous répondrons rapidement ; vous pouvez aussi nous écrire sur WhatsApp."
-        : "Your request has been received. We will reply shortly; you can also message us on WhatsApp.");
+      setMessage({ fr: "Votre demande a bien été enregistrée. Nous vous répondrons rapidement ; vous pouvez aussi nous écrire sur WhatsApp.", en: "Your request has been received. We will reply shortly; you can also message us on WhatsApp.", it: "La tua richiesta è stata registrata. Ti risponderemo presto; puoi anche scriverci su WhatsApp.", es: "Tu solicitud se ha registrado. Te responderemos en breve; también puedes escribirnos por WhatsApp.", ar: "تم تسجيل طلبك بنجاح. سنرد عليك قريباً، ويمكنك أيضاً مراسلتنا عبر واتساب." }[locale]);
       form.reset();
     } catch (err) {
       setStatus("error");
@@ -62,7 +60,7 @@ export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ 
     <form onSubmit={onSubmit} className="card p-6 sm:p-8" noValidate={false}>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="bk-name" className={label}>{locale === "fr" ? "Nom complet *" : "Full name *"}</label>
+          <label htmlFor="bk-name" className={label}>{{ fr: "Nom complet *", en: "Full name *", it: "Nome completo *", es: "Nombre completo *", ar: "الاسم الكامل *" }[locale]}</label>
           <input id="bk-name" name="name" type="text" autoComplete="name" required maxLength={120} className={field} />
         </div>
         <div>
@@ -70,30 +68,30 @@ export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ 
           <input id="bk-email" name="email" type="email" autoComplete="email" required maxLength={180} className={field} />
         </div>
         <div>
-          <label htmlFor="bk-phone" className={label}>{locale === "fr" ? "Téléphone / WhatsApp" : "Phone / WhatsApp"}</label>
+          <label htmlFor="bk-phone" className={label}>{{ fr: "Téléphone / WhatsApp", en: "Phone / WhatsApp", it: "Telefono / WhatsApp", es: "Teléfono / WhatsApp", ar: "الهاتف / واتساب" }[locale]}</label>
           <input id="bk-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} className={field} />
         </div>
         <div>
-          <label htmlFor="bk-tour" className={label}>{locale === "fr" ? "Excursion ou circuit" : "Tour or transfer"}</label>
+          <label htmlFor="bk-tour" className={label}>{{ fr: "Excursion ou circuit", en: "Tour or transfer", it: "Escursione o tour", es: "Excursión o circuito", ar: "رحلة أو جولة" }[locale]}</label>
           <select id="bk-tour" name="tourSlug" className={field}>
-            <option value="">{locale === "fr" ? "À définir / sur devis" : "To be defined / on request"}</option>
+            <option value="">{{ fr: "À définir / sur devis", en: "To be defined / on request", it: "Da definire / su richiesta", es: "Por definir / a consultar", ar: "تُحدد لاحقاً / حسب الطلب" }[locale]}</option>
             {tours.map((x) => <option key={x.slug} value={x.slug}>{x.name}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="bk-date" className={label}>{locale === "fr" ? "Date souhaitée" : "Preferred date"}</label>
+          <label htmlFor="bk-date" className={label}>{{ fr: "Date souhaitée", en: "Preferred date", it: "Data preferita", es: "Fecha preferida", ar: "التاريخ المفضل" }[locale]}</label>
           <input id="bk-date" name="travelDate" type="date" className={field} />
         </div>
         <div>
-          <label htmlFor="bk-travellers" className={label}>{locale === "fr" ? "Nombre de voyageurs" : "Number of travellers"}</label>
+          <label htmlFor="bk-travellers" className={label}>{{ fr: "Nombre de voyageurs", en: "Number of travellers", it: "Numero di viaggiatori", es: "Número de viajeros", ar: "عدد المسافرين" }[locale]}</label>
           <input id="bk-travellers" name="travellers" type="number" min={1} max={60} defaultValue={2} className={field} />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="bk-pickup" className={label}>{locale === "fr" ? "Lieu de prise en charge *" : "Pick-up point *"}</label>
-          <input id="bk-pickup" name="pickupPoint" type="text" required maxLength={200} placeholder={locale === "fr" ? "Hôtel, riad ou aéroport Marrakech Menara" : "Hotel, riad or Marrakech Menara Airport"} className={field} />
+          <label htmlFor="bk-pickup" className={label}>{{ fr: "Lieu de prise en charge *", en: "Pick-up point *", it: "Punto di ritiro *", es: "Punto de recogida *", ar: "نقطة الاستلام *" }[locale]}</label>
+          <input id="bk-pickup" name="pickupPoint" type="text" required maxLength={200} placeholder={{ fr: "Hôtel, riad ou aéroport Marrakech Menara", en: "Hotel, riad or Marrakech Menara Airport", it: "Hotel, riad o aeroporto Marrakech Menara", es: "Hotel, riad o aeropuerto Marrakech Menara", ar: "فندق أو رياض أو مطار مراكش المنارة" }[locale]} className={field} />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="bk-message" className={label}>{locale === "fr" ? "Message complémentaire" : "Additional message"}</label>
+          <label htmlFor="bk-message" className={label}>{{ fr: "Message complémentaire", en: "Additional message", it: "Messaggio aggiuntivo", es: "Mensaje adicional", ar: "رسالة إضافية" }[locale]}</label>
           <textarea id="bk-message" name="message" rows={3} maxLength={1500} className={field} />
         </div>
       </div>
@@ -108,16 +106,14 @@ export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ 
         <label className="flex items-start gap-3 text-sm text-muted">
           <input type="checkbox" required name="consent" className="mt-1 h-5 w-5 accent-[#9c4326]" />
           <span>
-            {locale === "fr"
-              ? "J’accepte que CH Tours Marrakech utilise mes coordonnées pour répondre à ma demande de réservation. *"
-              : "I agree that CH Tours Marrakech may use my contact details to respond to my booking request. *"}
+            {{ fr: "J’accepte que CH Tours Marrakech utilise mes coordonnées pour répondre à ma demande de réservation. *", en: "I agree that CH Tours Marrakech may use my contact details to respond to my booking request. *", it: "Acconsento che CH Tours Marrakech utilizzi i miei dati di contatto per rispondere alla mia richiesta di prenotazione. *", es: "Acepto que CH Tours Marrakech utilice mis datos de contacto para responder a mi solicitud de reserva. *", ar: "أوافق على أن تستخدم CH Tours Marrakech بيانات تواصلي للرد على طلب الحجز. *" }[locale]}
           </span>
         </label>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button type="submit" disabled={status === "sending"} className="btn-primary disabled:opacity-60">
-          {status === "sending" ? t0.loading : locale === "fr" ? "Envoyer ma demande" : "Send booking request"}
+          {status === "sending" ? t0.loading : { fr: "Envoyer ma demande", en: "Send booking request", it: "Invia la richiesta", es: "Enviar solicitud", ar: "إرسال الطلب" }[locale]}
         </button>
         <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn-secondary text-sm">
           WhatsApp

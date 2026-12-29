@@ -111,51 +111,51 @@ export const UI = {
   },
   it: {
     home: "Home",
-    excursions: "Day trips",
-    circuits: "Multi-day tours",
-    activities: "Activities",
-    transfers: "Transfers",
-    faq: "Frequently asked questions",
-    contact: "Contact & booking",
-    book: "Book",
-    bookWhatsapp: "Book via WhatsApp",
-    from: "From",
-    perPerson: "per person",
-    perGroup: "per group",
-    onRequest: "On request",
-    fullDay: "Full day",
-    days: "days",
-    day: "day",
-    included: "Included",
-    notIncluded: "Not included",
-    itinerary: "Itinerary",
-    duration: "Duration",
-    departure: "Departure",
-    price: "Price",
-    related: "You may also like",
-    viewTours: "View offers",
-    filterType: "Category",
-    filterDuration: "Duration",
-    filterPrice: "Maximum price",
-    all: "All",
-    noResults: "No offers match your filters.",
-    resetFilters: "Reset filters",
-    loading: "Loading…",
-    error: "Something went wrong. Please try again or contact us on WhatsApp.",
-    verifiedOnTripadvisor: "Verified reviews on TripAdvisor",
-    reviews: "reviews",
-    hours: "Availability",
-    language: "Language",
-    skipToContent: "Skip to main content",
-    notFoundTitle: "Page not found",
-    notFoundBody: "This page does not exist or has been moved.",
+    excursions: "Escursioni",
+    circuits: "Circuiti",
+    activities: "Attività",
+    transfers: "Trasferimenti",
+    faq: "Domande frequenti",
+    contact: "Contatto e prenotazione",
+    book: "Prenota",
+    bookWhatsapp: "Prenota via WhatsApp",
+    from: "Da",
+    perPerson: "a persona",
+    perGroup: "per gruppo",
+    onRequest: "Su richiesta",
+    fullDay: "Giornata intera",
+    days: "giorni",
+    day: "giorno",
+    included: "Incluso",
+    notIncluded: "Non incluso",
+    itinerary: "Itinerario",
+    duration: "Durata",
+    departure: "Partenza",
+    price: "Prezzo",
+    related: "Potrebbe interessarti anche",
+    viewTours: "Vedi le offerte",
+    filterType: "Categoria",
+    filterDuration: "Durata",
+    filterPrice: "Prezzo massimo",
+    all: "Tutti",
+    noResults: "Nessuna offerta corrisponde ai tuoi filtri.",
+    resetFilters: "Reimposta i filtri",
+    loading: "Caricamento…",
+    error: "Si è verificato un errore. Riprova o contattaci su WhatsApp.",
+    verifiedOnTripadvisor: "Recensioni verificate su TripAdvisor",
+    reviews: "recensioni",
+    hours: "Disponibilità",
+    language: "Lingua",
+    skipToContent: "Vai al contenuto principale",
+    notFoundTitle: "Pagina non trovata",
+    notFoundBody: "Questa pagina non esiste o è stata spostata.",
   },
   es: {
     home: "Inicio",
     excursions: "Excursiones",
     circuits: "Circuitos",
     activities: "Actividades",
-    transfers: "Transferencias",
+    transfers: "Traslados",
     faq: "Preguntas frecuentes",
     contact: "Contacto y reserva",
     book: "Reservar",
@@ -163,7 +163,7 @@ export const UI = {
     from: "Desde",
     perPerson: "por persona",
     perGroup: "por grupo",
-    onRequest: "En consulta",
+    onRequest: "A consultar",
     fullDay: "Día completo",
     days: "días",
     day: "día",
@@ -182,7 +182,7 @@ export const UI = {
     noResults: "Ninguna oferta coincide con tus filtros.",
     resetFilters: "Restablecer filtros",
     loading: "Cargando…",
-    error: "Algo salió mal. Por favor, inténtalo de nuevo o contáctanos por WhatsApp.",
+    error: "Algo salió mal. Inténtalo de nuevo o contáctanos por WhatsApp.",
     verifiedOnTripadvisor: "Reseñas verificadas en TripAdvisor",
     reviews: "reseñas",
     hours: "Disponibilidad",
@@ -193,42 +193,42 @@ export const UI = {
   },
   ar: {
     home: "الرئيسية",
-    excursions: "ال رحلات النهارية",
-    circuits: "ال جولات متعددة",
-    activities: "الأنشطة",
-    transfers: "ال تحويلات",
-    faq: "ال أسئلة الشائكة",
-    contact: "اتصل بالتواصل والحجز",
+    excursions: "رحلات يومية",
+    circuits: "جولات متعددة الأيام",
+    activities: "أنشطة",
+    transfers: "خدمات النقل",
+    faq: "الأسئلة الشائعة",
+    contact: "التواصل والحجز",
     book: "احجز",
     bookWhatsapp: "احجز عبر واتساب",
-    from: "ابتداء من",
-    perPerson: "لشخص واحد",
+    from: "ابتداءً من",
+    perPerson: "للشخص",
     perGroup: "للمجموعة",
-    onRequest: "على الطلب",
+    onRequest: "حسب الطلب",
     fullDay: "يوم كامل",
     days: "أيام",
     day: "يوم",
-    included: "مشمول",
-    notIncluded: "غير مشمول",
-    itinerary: "ال برنامج",
-    duration: "ال مدة",
-    departure: "المغادرة",
-    price: "ال سعر",
-    related: "قد يعجبك أيضًا",
+    included: "يشمل",
+    notIncluded: "لا يشمل",
+    itinerary: "البرنامج",
+    duration: "المدة",
+    departure: "الانطلاق",
+    price: "السعر",
+    related: "قد يعجبك أيضاً",
     viewTours: "عرض العروض",
-    filterType: "ال فئة",
-    filterDuration: "ال مدة",
-    filterPrice: "ال حد الأقصى للسعر",
+    filterType: "الفئة",
+    filterDuration: "المدة",
+    filterPrice: "السعر الأقصى",
     all: "الكل",
-    noResults: "لا توجد عروض مطابقة لمعايير الفلاتر.",
+    noResults: "لا توجد عروض مطابقة لخياراتك.",
     resetFilters: "إعادة تعيين الفلاتر",
     loading: "جارٍ التحميل…",
     error: "حدث خطأ ما. يرجى المحاولة مرة أخرى أو التواصل معنا عبر واتساب.",
-    verifiedOnTripadvisor: "مراجعات موثوقة على TripAdvisor",
-    reviews: "مراجعات",
-    hours: "التوافر",
+    verifiedOnTripadvisor: "تقييمات موثّقة على TripAdvisor",
+    reviews: "تقييمات",
+    hours: "التوفر",
     language: "اللغة",
-    skipToContent: "الانتقال إلى المحتوى الرئيسي",
+    skipToContent: "تخطي إلى المحتوى الرئيسي",
     notFoundTitle: "الصفحة غير موجودة",
     notFoundBody: "هذه الصفحة غير موجودة أو تم نقلها.",
   },
@@ -236,6 +236,16 @@ export const UI = {
 
 export function t(locale: Locale) {
   return UI[locale];
+}
+
+export function addressLabel(locale: Locale): string {
+  return {
+    fr: SITE.address,
+    en: "Marrakech, Morocco",
+    it: "Marrakech, Marocco",
+    es: "Marrakech, Marruecos",
+    ar: "مراكش، المغرب",
+  }[locale];
 }
 
 export function priceLabel(price: number | null, basis: string | null, locale: Locale): string {
@@ -246,12 +256,22 @@ export function priceLabel(price: number | null, basis: string | null, locale: L
 }
 
 export function whatsappBookingText(locale: Locale, tourName?: string): string {
-  if (locale === "fr") {
-    return tourName
+  const texts = {
+    fr: tourName
       ? `Bonjour CH Tours Marrakech, je souhaite réserver : ${tourName}. Pouvez-vous me confirmer les disponibilités et le tarif ?`
-      : "Bonjour CH Tours Marrakech, je souhaite réserver une excursion ou un transfert. Pouvez-vous m’aider ?";
-  }
-  return tourName
-    ? `Hello CH Tours Marrakech, I would like to book: ${tourName}. Could you confirm availability and the price?`
-    : "Hello CH Tours Marrakech, I would like to book a tour or transfer. Could you help me?";
+      : "Bonjour CH Tours Marrakech, je souhaite réserver une excursion ou un transfert. Pouvez-vous m’aider ?",
+    en: tourName
+      ? `Hello CH Tours Marrakech, I would like to book: ${tourName}. Could you confirm availability and the price?`
+      : "Hello CH Tours Marrakech, I would like to book a tour or transfer. Could you help me?",
+    it: tourName
+      ? `Buongiorno CH Tours Marrakech, vorrei prenotare: ${tourName}. Potete confermarmi disponibilità e prezzo?`
+      : "Buongiorno CH Tours Marrakech, vorrei prenotare un'escursione o un transfer. Potete aiutarmi?",
+    es: tourName
+      ? `Hola CH Tours Marrakech, me gustaría reservar: ${tourName}. ¿Podéis confirmar disponibilidad y precio?`
+      : "Hola CH Tours Marrakech, me gustaría reservar una excursión o un traslado. ¿Podéis ayudarme?",
+    ar: tourName
+      ? `مرحباً CH Tours Marrakech، أود حجز: ${tourName}. هل يمكنكم تأكيد التوفر والسعر؟`
+      : "مرحباً CH Tours Marrakech، أود حجز رحلة يومية أو خدمة نقل. هل يمكنكم مساعدتي؟",
+  };
+  return texts[locale];
 }
