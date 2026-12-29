@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,13 +8,21 @@ import { SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
 import type { Locale } from "@/content/types";
 import { LOCALES } from "@/content/types";
 
+const LANGUAGE_NAMES: Record<Locale, string> = {
+  fr: "Français",
+  en: "English",
+  it: "Italiano",
+  es: "Español",
+  ar: "العربية",
+};
+
 export function Header({ locale }: { locale: Locale }) {
   const t0 = t(locale);
   const pathname = usePathname() || `/${locale}`;
   const [open, setOpen] = useState(false);
-  const otherIndex = (LOCALES.indexOf(locale) + 1) % LOCALES.length;
-  const other: Locale = LOCALES[otherIndex];
-  const switchPath = pathname.replace(new RegExp(`^/${locale}`), `/${other}`) || `/${other}`;
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
+  const switchLabel = { fr: "Choisir la langue", en: "Select language", it: "Seleziona lingua", es: "Elegir idioma", ar: "اختر اللغة" }[locale];
   const nav = [
     { href: `/${locale}`, label: t0.home },
     { href: `/${locale}/excursions`, label: t0.excursions },
@@ -24,6 +32,24 @@ export function Header({ locale }: { locale: Locale }) {
     { href: `/${locale}/faq`, label: t0.faq },
     { href: `/${locale}/contact`, label: t0.contact },
   ];
+
+  function localePath(target: Locale): string {
+    return pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${target}`) || `/${target}`;
+  }
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setLangOpen(false); };
+    const onClick = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) setLangOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [langOpen]);
 
   return (
     <header className="border-b border-sand-dark bg-white">
@@ -49,9 +75,37 @@ export function Header({ locale }: { locale: Locale }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href={switchPath} hrefLang={other} className="rounded-md border border-sand-dark px-2.5 py-2 text-xs font-semibold uppercase text-indigo-deep hover:bg-sand" aria-label="Switch language">
-            {other}
-          </Link>
+          <div ref={langRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setLangOpen((v) => !v)}
+              aria-expanded={langOpen}
+              aria-label={switchLabel}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-sand-dark px-2.5 py-2 text-xs font-semibold uppercase text-indigo-deep hover:bg-sand"
+            >
+              <Image src={`/flags/${locale}.svg`} alt="" width={22} height={15} unoptimized className="h-4 w-6 rounded-[2px] object-cover ring-1 ring-black/10" />
+              <span>{locale}</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            {langOpen && (
+              <ul aria-label={switchLabel} className="absolute right-0 top-full z-50 mt-1 min-w-44 rounded-lg border border-sand-dark bg-white py-1 shadow-lg">
+                {LOCALES.map((code) => (
+                  <li key={code}>
+                    <Link
+                      href={localePath(code)}
+                      hrefLang={code}
+                      aria-current={code === locale ? "true" : undefined}
+                      onClick={() => setLangOpen(false)}
+                      className={`flex min-h-10 items-center gap-2.5 px-3 text-sm ${code === locale ? "bg-sand font-bold text-terracotta" : "text-indigo-deep hover:bg-sand"}`}
+                    >
+                      <Image src={`/flags/${code}.svg`} alt="" width={22} height={15} unoptimized className="h-4 w-6 rounded-[2px] object-cover ring-1 ring-black/10" />
+                      <span>{LANGUAGE_NAMES[code]}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           <a href={whatsappUrl(whatsappBookingText(locale))} target="_blank" rel="noopener noreferrer" className="btn-primary hidden px-3 py-2 text-sm sm:inline-flex">
             {t0.bookWhatsapp}
           </a>
