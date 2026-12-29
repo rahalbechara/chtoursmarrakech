@@ -56,7 +56,7 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <>
       <ZelligeBand size="sm" />
-      <header className="border-b border-sand-dark bg-plaster/95 backdrop-blur-sm">
+      <header className="relative z-50 border-b border-sand-dark bg-plaster/95 backdrop-blur-sm">
       <a className="skip-link" href="#main">{t0.skipToContent}</a>
       <div className="container-page flex min-h-18 items-center justify-between gap-4 py-3">
         <Link href={`/${locale}`} className="flex items-center gap-3" aria-label={SITE.brand}>
@@ -95,7 +95,7 @@ export function Header({ locale }: { locale: Locale }) {
               <span aria-hidden="true">▾</span>
             </button>
             {langOpen && (
-              <ul aria-label={switchLabel} className="absolute right-0 top-full z-50 mt-1 min-w-44 rounded-lg border border-sand-dark bg-white py-1 shadow-lg">
+              <ul aria-label={switchLabel} className="absolute end-0 top-full z-50 mt-1 min-w-44 rounded-lg border border-sand-dark bg-white py-1 shadow-lg">
                 {LOCALES.map((code) => (
                   <li key={code}>
                     <Link
