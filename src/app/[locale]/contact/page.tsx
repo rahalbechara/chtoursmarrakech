@@ -52,7 +52,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <section className="container-page grid gap-10 py-10 lg:grid-cols-[1fr_300px]">
         <BookingForm locale={l} tours={tours} />
         <aside className="card h-fit p-6">
-          <p className="eyebrow">{{ fr: "Coordonnées", en: "Contact details", it: "Contatti", es: "Datos de contacto", ar: "بيانات التواصل" }[l]}</p>
+          <h2 className="section-title text-lg">{{ fr: "Coordonnées", en: "Contact details", it: "Contatti", es: "Datos de contacto", ar: "بيانات التواصل" }[l]}</h2>
           <address className="mt-4 space-y-3 text-sm not-italic text-muted">
             <p><strong className="text-indigo-deep">{SITE.brand}</strong><br />{addressLabel(l)}</p>
             <p><a href={SITE.phoneHref} className="font-semibold text-terracotta hover:underline">{SITE.phone}</a></p>

@@ -136,8 +136,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="container-page py-14">
         <ScrollReveal>
-          <p className="eyebrow">{L.services}</p>
-          <h2 className="section-title mt-3">{L.services}</h2>
+          <h2 className="section-title">{L.services}</h2>
         </ScrollReveal>
         <div className="mt-10 grid gap-x-10 gap-y-0 border-y border-sand-dark sm:grid-cols-2">
           {services.map(([title, body], i) => (
@@ -161,8 +160,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <ScrollReveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">{t0.excursions}</p>
-              <h2 className="section-title mt-3">{L.discover}</h2>
+              <h2 className="section-title">{L.discover}</h2>
             </div>
             <Link href={`/${l}/excursions`} className="group inline-flex items-center gap-2 border-b border-terracotta pb-1 text-sm font-semibold text-terracotta hover:border-saffron">
               {t0.viewTours}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
@@ -197,8 +195,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <ScrollReveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">{t0.activities}</p>
-              <h2 className="section-title mt-3">{L.activitiesTitle}</h2>
+              <h2 className="section-title">{L.activitiesTitle}</h2>
             </div>
             <Link href={`/${l}/activities`} className="group inline-flex items-center gap-2 border-b border-terracotta pb-1 text-sm font-semibold text-terracotta hover:border-saffron">
               {t0.viewTours}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
@@ -214,8 +211,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <ScrollReveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">{t0.circuits}</p>
-              <h2 className="section-title mt-3">{L.circuitsTitle}</h2>
+              <h2 className="section-title">{L.circuitsTitle}</h2>
             </div>
             <Link href={`/${l}/circuits`} className="group inline-flex items-center gap-2 border-b border-terracotta pb-1 text-sm font-semibold text-terracotta hover:border-saffron">
               {t0.viewTours}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
@@ -229,8 +225,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="container-page py-14">
         <ScrollReveal>
-          <p className="eyebrow">{t0.faq}</p>
-          <h2 className="section-title mt-3">{t0.faq}</h2>
+          <h2 className="section-title">{t0.faq}</h2>
           <div className="mt-8 divide-y divide-sand-dark border-y border-sand-dark">
             {faqs.map((f) => (
               <details key={f.q} className="group py-5">

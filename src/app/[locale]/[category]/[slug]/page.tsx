@@ -118,8 +118,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
 
           {tour.itinerary.length > 0 && (
             <section className="mt-10" aria-labelledby="itinerary-title">
-              <p className="eyebrow">{t0.itinerary}</p>
-              <h2 id="itinerary-title" className="section-title mt-3 text-2xl">{t0.itinerary}</h2>
+              <h2 id="itinerary-title" className="section-title text-2xl">{t0.itinerary}</h2>
               <ol className="mt-5 space-y-4">
                 {tour.itinerary.map((day) => (
                   <li key={day.day} className="card p-5">
@@ -154,8 +153,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
 
           {priceTable && (
             <section className="mt-10" aria-labelledby="price-table-title">
-              <p className="eyebrow">{t0.price}</p>
-              <h2 id="price-table-title" className="section-title mt-3 text-2xl">{{ fr: "Tarifs par parcours et groupe", en: "Rates by course and group", it: "Tariffe per percorso e gruppo", es: "Tarifas por recorrido y grupo", ar: "الأسعار حسب المسار والمجموعة" }[l]}</h2>
+              <h2 id="price-table-title" className="section-title text-2xl">{{ fr: "Tarifs par parcours et groupe", en: "Rates by course and group", it: "Tariffe per percorso e gruppo", es: "Tarifas por recorrido y grupo", ar: "الأسعار حسب المسار والمجموعة" }[l]}</h2>
               <div className="mt-4 overflow-x-auto rounded-xl border border-sand-dark bg-white">
                 <table className="w-full text-left text-sm">
                   <tbody>
@@ -171,8 +169,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
           )}
 
           <section className="mt-10" aria-labelledby="faq-title">
-            <p className="eyebrow">{t0.faq}</p>
-            <h2 id="faq-title" className="section-title mt-3 text-2xl">{t0.faq}</h2>
+            <h2 id="faq-title" className="section-title text-2xl">{t0.faq}</h2>
             <div className="mt-6 divide-y divide-sand-dark border-y border-sand-dark">
               {faqs.map((f) => (
                 <details key={f.q} className="group py-5">
@@ -188,8 +185,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
 
           {related.length > 0 && (
             <section className="mt-12" aria-labelledby="related-title">
-              <p className="eyebrow">{t0.related}</p>
-              <h2 id="related-title" className="section-title mt-3 text-2xl">{t0.related}</h2>
+              <h2 id="related-title" className="section-title text-2xl">{t0.related}</h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((x) => <TourCard key={x.slug} tour={x} locale={l} />)}
               </div>
