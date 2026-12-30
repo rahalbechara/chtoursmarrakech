@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { CATEGORY_PATH, getTours, loadTour, SITE_FAQS, tourPath } from "@/lib/data";
 import { buildMetadata, jsonLd } from "@/lib/seo";
 import { breadcrumbJsonLd, faqJsonLd, tourJsonLd } from "@/lib/jsonld";
-import { priceLabel, SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
+import { priceLabel, SITE, t, whatsappBookingText } from "@/lib/site";
+import { getSiteSettings, settingsWhatsappUrl } from "@/lib/settings";
 import { TourCard } from "@/components/TourCard";
 import { isLocale, LOCALES, type Locale, type TourData } from "@/content/types";
 import { OrnamentRule, StarMark, ZelligeBand } from "@/components/Motifs";
@@ -43,6 +44,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
   if (!tour || CATEGORY_PATH[tour.type] !== category) notFound();
 
   const t0 = t(l);
+  const settings = await getSiteSettings();
   const tr = tour.translations[l];
   const otherIndex = (LOCALES.indexOf(l) + 1) % LOCALES.length;
   const other: Locale = LOCALES[otherIndex];
@@ -62,7 +64,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
   return (
     <>
       <ZelligeBand size="sm" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(tourJsonLd(tour, l)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(tourJsonLd(tour, l, settings)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd([
         { name: t0.home, url: `${SITE.url}/${l}` },
         { name: category === "excursions" ? t0.excursions : category === "circuits" ? t0.circuits : category === "activities" ? t0.activities : t0.transfers, url: `${SITE.url}/${l}/${category}` },
@@ -83,7 +85,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
           <h1 className="max-w-4xl section-title text-3xl sm:text-5xl">{tr.name}</h1>
           <p className="mt-6 max-w-3xl text-lg text-muted">{tr.summary}</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a href={whatsappUrl(whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary"><WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}</a>
+            <a href={settingsWhatsappUrl(settings, whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary"><WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}</a>
             <Link href={`/${l}/contact?tour=${tour.slug}`} className="btn-secondary">{t0.book}</Link>
             <Link href={tourPath(other, tour)} hrefLang={other} className="text-xs font-bold uppercase tracking-widest text-terracotta underline underline-offset-4">
               {other.toUpperCase()}
@@ -203,7 +205,7 @@ export default async function TourDetailPage({ params }: { params: Promise<{ loc
               <div><dt className="font-semibold text-indigo-deep">{t0.departure}</dt><dd className="text-muted">{departure}</dd></div>
               {cancellation && <div><dt className="font-semibold text-indigo-deep">{{ fr: "Paiement & conditions", en: "Payment & terms", it: "Pagamento e condizioni", es: "Pago y condiciones", ar: "الدفع والشروط" }[l]}</dt><dd className="text-muted">{cancellation}</dd></div>}
             </dl>
-            <a href={whatsappUrl(whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 w-full"><WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}</a>
+            <a href={settingsWhatsappUrl(settings, whatsappBookingText(l, tr.name))} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 w-full"><WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}</a>
             <Link href={`/${l}/contact?tour=${tour.slug}`} className="btn-secondary mt-3 w-full">{{ fr: "Formulaire de réservation", en: "Booking form", it: "Modulo di prenotazione", es: "Formulario de reserva", ar: "نموذج الحجز" }[l]}</Link>
             <p className="mt-4 text-xs text-muted">
               ⭐ {SITE.verifiedRating.value}/5 · {SITE.verifiedRating.count} {t0.reviews} — {t0.verifiedOnTripadvisor}

@@ -2,15 +2,19 @@ import Link from "next/link";
 import { getPrisma } from "@/lib/db";
 import { TOURS } from "@/content/tours.data";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminDashboard() {
   const prisma = getPrisma();
   let bookingCount = 0;
   let tourCount = TOURS.length;
+  let blogCount = 0;
   let dbOk = false;
   if (prisma) {
     try {
       bookingCount = await prisma.bookingRequest.count();
       tourCount = await prisma.tour.count();
+      blogCount = await prisma.blogPost.count();
       dbOk = true;
     } catch {
       dbOk = false;
@@ -20,6 +24,7 @@ export default async function AdminDashboard() {
   const cards = [
     { label: "Offres dans le catalogue", value: String(tourCount), href: "/admin/tours" },
     { label: "Demandes de réservation", value: dbOk ? String(bookingCount) : "DB non configurée", href: "/admin/bookings" },
+    { label: "Articles de blog", value: dbOk ? String(blogCount) : "DB non configurée", href: "/admin/blog" },
   ];
 
   return (
@@ -32,7 +37,7 @@ export default async function AdminDashboard() {
           Le site public utilise actuellement le catalogue statique intégré.
         </p>
       )}
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {cards.map((c) => (
           <Link key={c.href} href={c.href} className="card p-6 hover:border-terracotta">
             <p className="text-sm font-semibold text-muted">{c.label}</p>

@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { loadTours, SITE_FAQS } from "@/lib/data";
 import { buildMetadata, jsonLd } from "@/lib/seo";
 import { faqJsonLd } from "@/lib/jsonld";
-import { addressLabel, SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
+import { SITE, t, whatsappBookingText } from "@/lib/site";
+import { getSiteSettings, settingsAddressLabel, settingsWhatsappUrl } from "@/lib/settings";
 import { TourCard } from "@/components/TourCard";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { HeroParallax } from "@/components/HeroParallax";
@@ -36,6 +37,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const l = locale as Locale;
   const t0 = t(l);
   const tours = await loadTours();
+  const settings = await getSiteSettings();
   const featured = (["ourika", "essaouira", "agafay-desert", "merzouga"] as const)
     .map((slug) => tours.find((x) => x.slug === slug))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
@@ -84,14 +86,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div aria-hidden="true" className="pointer-events-none absolute -end-16 -top-16 h-80 w-80 rounded-full border border-saffron/15 sm:h-[26rem] sm:w-[26rem]" />
         <ScrollReveal className="container-page relative grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
           <div>
-            <p className="eyebrow">{SITE.brand} · {addressLabel(l)}</p>
+            <p className="eyebrow">{settings.brand} · {settingsAddressLabel(settings, l)}</p>
             <h1 className="mt-5 max-w-2xl text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-[3.35rem]">
               {L.heroTitle}
             </h1>
             <span aria-hidden="true" className="mt-6 block h-[3px] w-20 rounded-full bg-gradient-to-r from-terracotta via-saffron to-transparent" />
             <p className="mt-6 max-w-xl text-base text-muted sm:text-lg">{L.heroBody}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={whatsappUrl(whatsappBookingText(l))} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <a href={settingsWhatsappUrl(settings, whatsappBookingText(l))} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 <WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}
               </a>
               <Link href={`/${l}/contact`} className="btn-secondary">{t0.contact}</Link>
@@ -181,9 +183,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="container-page flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center">
             <div className="flex items-center gap-4">
               <StarMark className="h-8 w-8 shrink-0 text-saffron" />
-              <p className="font-display text-xl text-white sm:text-2xl">{L.benefitsTitle} · {SITE.brand}</p>
+              <p className="font-display text-xl text-white sm:text-2xl">{L.benefitsTitle} · {settings.brand}</p>
             </div>
-            <a href={whatsappUrl(whatsappBookingText(l))} target="_blank" rel="noopener noreferrer" className="btn-primary bg-saffron text-indigo-deep hover:bg-[#c88b2d] border-saffron">
+            <a href={settingsWhatsappUrl(settings, whatsappBookingText(l))} target="_blank" rel="noopener noreferrer" className="btn-primary bg-saffron text-indigo-deep hover:bg-[#c88b2d] border-saffron">
               <WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}
             </a>
           </div>

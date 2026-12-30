@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SITE, t, whatsappBookingText, whatsappUrl } from "@/lib/site";
+import { t, whatsappBookingText } from "@/lib/site";
+import { settingsWhatsappUrl, type SiteSettingsData } from "@/lib/settings";
 import type { Locale } from "@/content/types";
 import { LOCALES } from "@/content/types";
 import { StarMark, ZelligeBand } from "@/components/Motifs";
@@ -18,7 +19,7 @@ const LANGUAGE_NAMES: Record<Locale, string> = {
   ar: "العربية",
 };
 
-export function Header({ locale }: { locale: Locale }) {
+export function Header({ locale, settings }: { locale: Locale; settings: SiteSettingsData }) {
   const t0 = t(locale);
   const pathname = usePathname() || `/${locale}`;
   const [open, setOpen] = useState(false);
@@ -31,6 +32,7 @@ export function Header({ locale }: { locale: Locale }) {
     { href: `/${locale}/circuits`, label: t0.circuits },
     { href: `/${locale}/activities`, label: t0.activities },
     { href: `/${locale}/transfers`, label: t0.transfers },
+    { href: `/${locale}/blog`, label: { fr: "Blog", en: "Blog", it: "Blog", es: "Blog", ar: "المدونة" }[locale] },
     { href: `/${locale}/faq`, label: t0.faq },
     { href: `/${locale}/contact`, label: t0.contact },
   ];
@@ -59,17 +61,17 @@ export function Header({ locale }: { locale: Locale }) {
       <header className="relative z-50 border-b border-sand-dark bg-plaster/95 backdrop-blur-sm">
       <a className="skip-link" href="#main">{t0.skipToContent}</a>
       <div className="container-page flex min-h-18 items-center justify-between gap-4 py-3">
-        <Link href={`/${locale}`} className="flex items-center gap-3" aria-label={SITE.brand}>
-          <Image src="/images/logo.webp" alt={SITE.brand} width={96} height={64} priority className="h-12 w-auto object-contain" />
+        <Link href={`/${locale}`} className="flex items-center gap-3" aria-label={settings.brand}>
+          <Image src={settings.logoUrl} alt={settings.brand} width={96} height={64} unoptimized priority className="h-12 w-auto object-contain" />
           <span className="font-display text-lg font-bold leading-tight tracking-tight text-indigo-deep sm:text-xl">
-            CH Tours<br className="sm:hidden" /> Marrakech
+            {settings.brand}
             <span className="mt-0.5 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.28em] text-terracotta">
               <StarMark className="h-2 w-2 text-saffron" />Marrakech · 24/7
             </span>
           </span>
         </Link>
 
-        <nav aria-label={{ fr: "Navigation principale", en: "Main navigation", it: "Navigazione principale", es: "Navegación principal", ar: "التنقل الرئيسي" }[locale]} className="hidden items-center gap-5 lg:flex">
+        <nav aria-label={{ fr: "Navigation principale", en: "Main navigation", it: "Navigazione principale", es: "Navegación principal", ar: "التنقل الرئيسي" }[locale]} className="hidden items-center gap-3.5 lg:flex xl:gap-5">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -113,7 +115,7 @@ export function Header({ locale }: { locale: Locale }) {
               </ul>
             )}
           </div>
-          <a href={whatsappUrl(whatsappBookingText(locale))} target="_blank" rel="noopener noreferrer" className="btn-primary hidden px-3 py-2 text-sm sm:inline-flex">
+          <a href={settingsWhatsappUrl(settings, whatsappBookingText(locale))} target="_blank" rel="noopener noreferrer" className="btn-primary hidden px-3 py-2 text-sm sm:inline-flex">
             <WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}
           </a>
           <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-nav" aria-label={{ fr: "Ouvrir le menu", en: "Open menu", it: "Apri il menu", es: "Abrir menú", ar: "فتح القائمة" }[locale]} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-sand-dark text-indigo-deep lg:hidden">
@@ -130,7 +132,7 @@ export function Header({ locale }: { locale: Locale }) {
                 {item.label}
               </Link>
             ))}
-            <a href={whatsappUrl(whatsappBookingText(locale))} target="_blank" rel="noopener noreferrer" className="btn-primary mt-3">
+            <a href={settingsWhatsappUrl(settings, whatsappBookingText(locale))} target="_blank" rel="noopener noreferrer" className="btn-primary mt-3">
               <WhatsAppIcon className="h-4 w-4" />{t0.bookWhatsapp}
             </a>
           </div>

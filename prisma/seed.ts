@@ -1,7 +1,7 @@
 import { Prisma, PrismaClient } from "@prisma/client";
 import { TOURS } from "../src/content/tours.data";
 import { LOCALES, type TourData } from "../src/content/types";
-import { SITE } from "../src/lib/site";
+import { DEFAULT_SETTINGS } from "../src/lib/settings";
 import { REDIRECTS } from "../src/lib/redirects";
 
 const prisma = new PrismaClient();
@@ -103,16 +103,20 @@ async function main() {
     update: {},
     create: {
       id: 1,
-      brand: SITE.brand,
-      phone: SITE.phone,
-      whatsapp: SITE.whatsappBase,
-      email: SITE.email,
-      address: SITE.address,
-      hoursFr: SITE.hoursFr,
-      hoursEn: SITE.hoursEn,
-      tripAdvisor: SITE.tripAdvisor,
-      latitude: SITE.latitude,
-      longitude: SITE.longitude,
+      brand: DEFAULT_SETTINGS.brand,
+      logoUrl: DEFAULT_SETTINGS.logoUrl,
+      phone: DEFAULT_SETTINGS.phone,
+      whatsapp: DEFAULT_SETTINGS.whatsapp,
+      email: DEFAULT_SETTINGS.email,
+      address: DEFAULT_SETTINGS.address,
+      hoursFr: DEFAULT_SETTINGS.hoursFr,
+      hoursEn: DEFAULT_SETTINGS.hoursEn,
+      hoursIt: DEFAULT_SETTINGS.hoursIt,
+      hoursEs: DEFAULT_SETTINGS.hoursEs,
+      hoursAr: DEFAULT_SETTINGS.hoursAr,
+      tripAdvisor: DEFAULT_SETTINGS.tripAdvisor,
+      latitude: DEFAULT_SETTINGS.latitude,
+      longitude: DEFAULT_SETTINGS.longitude,
     },
   });
 

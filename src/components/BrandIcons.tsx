@@ -32,3 +32,35 @@ export function TripAdvisorLogo({ light = false, className = "" }: { light?: boo
     </span>
   );
 }
+
+export function SocialIcon({ network, className = "h-4 w-4" }: { network: string; className?: string }) {
+  const common = { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true as const, focusable: "false" as const, className };
+  switch (network) {
+    case "instagram":
+      return (
+        <svg {...common}>
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-2.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z" />
+        </svg>
+      );
+    case "facebook":
+      return (
+        <svg {...common}>
+          <path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.4V14h2.7v8h3.4z" />
+        </svg>
+      );
+    case "tiktok":
+      return (
+        <svg {...common}>
+          <path d="M16.6 2h-3v13.2a2.6 2.6 0 1 1-2.1-2.5V9.6a5.6 5.6 0 1 0 5.1 5.6V8.4a6.5 6.5 0 0 0 3.7 1.2V6.6a3.6 3.6 0 0 1-3.7-3.6V2z" />
+        </svg>
+      );
+    case "youtube":
+      return (
+        <svg {...common}>
+          <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z" />
+        </svg>
+      );
+    default:
+      return <TripAdvisorOwl className={className} />;
+  }
+}

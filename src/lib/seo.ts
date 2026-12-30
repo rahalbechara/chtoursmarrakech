@@ -8,9 +8,12 @@ export function buildMetadata(options: {
   description: string;
   path: string; // path after /fr or /en, starting with /
   image?: string;
+  keywords?: string[];
+  type?: "website" | "article";
+  publishedTime?: string;
   noIndex?: boolean;
 }): Metadata {
-  const { locale, title, description, path, image, noIndex } = options;
+  const { locale, title, description, path, image, keywords, type = "website", publishedTime, noIndex } = options;
   const clean = path === "/" ? "" : path;
   const url = `${SITE.url}/${locale}${clean}`;
   return {
@@ -23,14 +26,16 @@ export function buildMetadata(options: {
         "x-default": `${SITE.url}/fr${clean}`,
       },
     },
+    ...(keywords && keywords.length ? { keywords } : {}),
     openGraph: {
       title,
       description,
       url,
       siteName: SITE.brand,
       locale: locale === "fr" ? "fr_MA" : locale === "en" ? "en_US" : locale === "it" ? "it_IT" : locale === "es" ? "es_ES" : "ar",
-      type: "website",
-      images: image ? [{ url: `${SITE.url}${image}`, width: 1200, height: 800, alt: title }] : undefined,
+      type,
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      images: image ? [{ url: image.startsWith("http") ? image : `${SITE.url}${image}`, width: 1200, height: 800, alt: title }] : undefined,
     },
     twitter: { card: "summary_large_image", title, description },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },

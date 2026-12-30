@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import { bookingSchema, isValidFutureDate } from "@/lib/validation";
 import { sendBookingNotification } from "@/lib/mail";
-import { SITE, whatsappUrl } from "@/lib/site";
+import { getSiteSettings, settingsWhatsappUrl } from "@/lib/settings";
 import { getTourBySlug } from "@/lib/data";
 
 const hits = new Map<string, number[]>();
@@ -38,10 +38,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Veuillez vérifier les champs du formulaire / Please check the form fields." }, { status: 400 });
   }
   const data = parsed.data;
+  const settings = await getSiteSettings();
 
   // Anti-spam: honeypot + minimum human completion time
   if (data.website || (data.elapsedMs > 0 && data.elapsedMs < 1200)) {
-    return NextResponse.json({ whatsappUrl: whatsappUrl() }, { status: 200 });
+    return NextResponse.json({ whatsappUrl: settingsWhatsappUrl(settings) }, { status: 200 });
   }
   if (!isValidFutureDate(data.travelDate)) {
     return NextResponse.json({ error: "Date invalide / Invalid date" }, { status: 400 });
@@ -90,7 +91,7 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("Failed to send booking notification", error);
     if (!saved) {
-      return NextResponse.json({ error: SITE.email }, { status: 503 });
+      return NextResponse.json({ error: settings.email }, { status: 503 });
     }
   }
 
@@ -103,7 +104,7 @@ export async function POST(req: NextRequest) {
   const trav = { fr: "voyageur(s)", en: "traveller(s)", it: "viaggiatore/i", es: "viajero(s)", ar: "مسافر" }[data.locale];
   const dateWord = { fr: "date", en: "date", it: "data", es: "fecha", ar: "التاريخ" }[data.locale];
   const pickupWord = { fr: "prise en charge", en: "pick-up", it: "ritiro", es: "recogida", ar: "نقطة الاستلام" }[data.locale];
-  const text = `${hello} CH Tours Marrakech, ${requestWord} ${data.name} pour ${tourName || label} (${data.travellers} ${trav}, ${dateWord}: ${data.travelDate || dateLabel}, ${pickupWord}: ${data.pickupPoint}).`;
+  const text = `${hello} ${settings.brand}, ${requestWord} ${data.name} pour ${tourName || label} (${data.travellers} ${trav}, ${dateWord}: ${data.travelDate || dateLabel}, ${pickupWord}: ${data.pickupPoint}).`;
 
-  return NextResponse.json({ ok: true, whatsappUrl: whatsappUrl(text) });
+  return NextResponse.json({ ok: true, whatsappUrl: settingsWhatsappUrl(settings, text) });
 }

@@ -1,26 +1,29 @@
 import { SITE } from "./site";
+import { DEFAULT_SETTINGS, socialLinks, type SiteSettingsData } from "./settings";
+import { postKeywords, type BlogPostView, type BlogTranslationView } from "./blog";
 import type { Locale, TourData } from "@/content/types";
 import { tourPath } from "./data";
 
-export function travelAgencyJsonLd() {
+export function travelAgencyJsonLd(settings: SiteSettingsData = DEFAULT_SETTINGS) {
   return {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
-    name: SITE.brand,
+    name: settings.brand,
     url: SITE.url,
-    logo: `${SITE.url}/images/logo.webp`,
-    telephone: SITE.phone,
-    email: SITE.email,
+    logo: settings.logoUrl.startsWith("http") ? settings.logoUrl : `${SITE.url}${settings.logoUrl}`,
+    telephone: settings.phone,
+    email: settings.email,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Marrakech",
       addressCountry: "MA",
+      streetAddress: settings.address,
     },
     openingHoursSpecification: [
       { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" },
     ],
     areaServed: { "@type": "Country", name: "Morocco" },
-    sameAs: [SITE.tripAdvisor],
+    sameAs: socialLinks(settings).map((s) => s.href),
   };
 }
 
@@ -37,7 +40,7 @@ export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
   };
 }
 
-export function tourJsonLd(tour: TourData, locale: Locale) {
+export function tourJsonLd(tour: TourData, locale: Locale, settings: SiteSettingsData = DEFAULT_SETTINGS) {
   const tr = tour.translations[locale];
   const url = `${SITE.url}${tourPath(locale, tour)}`;
   const base = {
@@ -48,7 +51,7 @@ export function tourJsonLd(tour: TourData, locale: Locale) {
     url,
     image: tour.images[0] ? `${SITE.url}/images/${tour.images[0].filename}` : undefined,
     touristType: "Culture, Nature and Desert tourism",
-    provider: { "@type": "TravelAgency", name: SITE.brand, url: SITE.url, telephone: SITE.phone },
+    provider: { "@type": "TravelAgency", name: settings.brand, url: SITE.url, telephone: settings.phone },
   };
   const offer = tour.minPrice !== null && tour.priceBasis !== "ON_REQUEST"
     ? {
@@ -74,6 +77,32 @@ export function tourJsonLd(tour: TourData, locale: Locale) {
           })),
         }
       : undefined,
+  };
+}
+
+export function blogPostingJsonLd(
+  post: BlogPostView,
+  tr: BlogTranslationView,
+  locale: Locale,
+  settings: SiteSettingsData = DEFAULT_SETTINGS
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: tr.title,
+    description: tr.seoDesc || tr.excerpt,
+    image: post.coverImage ? (post.coverImage.startsWith("http") ? post.coverImage : `${SITE.url}${post.coverImage}`) : undefined,
+    datePublished: post.publishedAt.toISOString(),
+    inLanguage: locale,
+    keywords: postKeywords(post, locale).join(", "),
+    author: { "@type": "Organization", name: post.author || settings.brand },
+    publisher: {
+      "@type": "Organization",
+      name: settings.brand,
+      url: SITE.url,
+      logo: settings.logoUrl.startsWith("http") ? settings.logoUrl : `${SITE.url}${settings.logoUrl}`,
+    },
+    mainEntityOfPage: `${SITE.url}/${locale}/blog/${post.slug}`,
   };
 }
 

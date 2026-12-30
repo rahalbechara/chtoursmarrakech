@@ -6,7 +6,8 @@ import { trackEvent } from "@/lib/analytics";
 import type { Locale } from "@/content/types";
 import { WhatsAppIcon } from "@/components/BrandIcons";
 
-export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ slug: string; name: string }> }) {
+export function BookingForm({ locale, tours, whatsappBase }: { locale: Locale; tours: Array<{ slug: string; name: string }>; whatsappBase?: string }) {
+  const waBase = whatsappBase || whatsappUrl();
   const t0 = t(locale);
   const mountedAt = useRef(0);
   useEffect(() => {
@@ -116,7 +117,7 @@ export function BookingForm({ locale, tours }: { locale: Locale; tours: Array<{ 
         <button type="submit" disabled={status === "sending"} className="btn-primary disabled:opacity-60">
           {status === "sending" ? t0.loading : { fr: "Envoyer ma demande", en: "Send booking request", it: "Invia la richiesta", es: "Enviar solicitud", ar: "إرسال الطلب" }[locale]}
         </button>
-        <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn-secondary text-sm">
+        <a href={waBase} target="_blank" rel="noopener noreferrer" className="btn-secondary text-sm">
           <WhatsAppIcon className="h-4 w-4" />WhatsApp
         </a>
       </div>

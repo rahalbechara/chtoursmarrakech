@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE `SiteSettings`
+  ADD COLUMN `ga4Id` VARCHAR(191) NULL,
+  ADD COLUMN `gtmId` VARCHAR(191) NULL,
+  ADD COLUMN `fbPixelId` VARCHAR(191) NULL,
+  ADD COLUMN `tiktokPixelId` VARCHAR(191) NULL,
+  ADD COLUMN `linkedinPartnerId` VARCHAR(191) NULL,
+  ADD COLUMN `pinterestTagId` VARCHAR(191) NULL;

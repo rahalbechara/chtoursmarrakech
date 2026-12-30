@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getTours } from "@/lib/data";
+import { getPublishedPosts } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 import { LOCALES } from "@/content/types";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/excursions", "/circuits", "/activities", "/transfers", "/faq", "/contact"];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const staticPaths = ["", "/excursions", "/circuits", "/activities", "/transfers", "/blog", "/faq", "/contact"];
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of LOCALES) {
     for (const p of staticPaths) {
@@ -34,6 +35,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "monthly",
         priority: 0.7,
         alternates: { languages: { fr: `${SITE.url}/fr/${cat}/${tour.slug}`, en: `${SITE.url}/en/${cat}/${tour.slug}`, it: `${SITE.url}/it/${cat}/${tour.slug}`, es: `${SITE.url}/es/${cat}/${tour.slug}`, ar: `${SITE.url}/ar/${cat}/${tour.slug}` } },
+      });
+    }
+  }
+  for (const post of await getPublishedPosts()) {
+    for (const locale of LOCALES) {
+      entries.push({
+        url: `${SITE.url}/${locale}/blog/${post.slug}`,
+        lastModified: post.publishedAt,
+        changeFrequency: "monthly",
+        priority: 0.6,
+        alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE.url}/${l}/blog/${post.slug}`])) },
       });
     }
   }

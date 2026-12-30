@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { SITE } from "./site";
+import { getSiteSettings } from "./settings";
 
 export async function sendBookingNotification(details: {
   name: string;
@@ -12,6 +12,7 @@ export async function sendBookingNotification(details: {
   message: string;
   locale: string;
 }): Promise<void> {
+  const settings = await getSiteSettings();
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, BOOKING_NOTIFY_TO } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
     console.info("SMTP not configured; booking saved without email notification.");
@@ -35,10 +36,10 @@ export async function sendBookingNotification(details: {
     `Message: ${details.message || "—"}`,
   ];
   await transport.sendMail({
-    from: MAIL_FROM || `CH Tours Marrakech <${SITE.email}>`,
-    to: BOOKING_NOTIFY_TO || SITE.email,
+    from: MAIL_FROM || `${settings.brand} <${settings.email}>`,
+    to: BOOKING_NOTIFY_TO || settings.email,
     replyTo: details.email,
-    subject: `Réservation CH Tours Marrakech — ${details.name}`,
+    subject: `Réservation ${settings.brand} — ${details.name}`,
     text: lines.join("\n"),
   });
 }
