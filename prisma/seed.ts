@@ -1,5 +1,6 @@
 import { Prisma, PrismaClient } from "@prisma/client";
 import { TOURS } from "../src/content/tours.data";
+import { LOCALES, type TourData } from "../src/content/types";
 import { SITE } from "../src/lib/site";
 import { REDIRECTS } from "../src/lib/redirects";
 
@@ -32,32 +33,24 @@ async function main() {
       },
     });
 
-    for (const locale of ["fr", "en"] as const) {
+    for (const locale of LOCALES) {
       const tr = tour.translations[locale];
+      const cap = locale[0].toUpperCase() + locale.slice(1);
+      const priceDetails = tour[`priceTable${cap}` as keyof TourData] as string[][] | undefined;
+      const data = {
+        name: tr.name,
+        summary: tr.summary,
+        description: tr.description.join("\n\n"),
+        inclusions: tr.inclusions,
+        exclusions: tr.exclusions,
+        priceDetails: priceDetails ?? Prisma.JsonNull,
+        seoTitle: tr.seoTitle,
+        seoDesc: tr.seoDesc,
+      };
       await prisma.tourTranslation.upsert({
         where: { tourId_locale: { tourId: record.id, locale } },
-        update: {
-          name: tr.name,
-          summary: tr.summary,
-          description: tr.description.join("\n\n"),
-          inclusions: tr.inclusions,
-          exclusions: tr.exclusions,
-          priceDetails: (locale === "fr" ? tour.priceTableFr : tour.priceTableEn) ?? Prisma.JsonNull,
-          seoTitle: tr.seoTitle,
-          seoDesc: tr.seoDesc,
-        },
-        create: {
-          tourId: record.id,
-          locale,
-          name: tr.name,
-          summary: tr.summary,
-          description: tr.description.join("\n\n"),
-          inclusions: tr.inclusions,
-          exclusions: tr.exclusions,
-          priceDetails: (locale === "fr" ? tour.priceTableFr : tour.priceTableEn) ?? Prisma.JsonNull,
-          seoTitle: tr.seoTitle,
-          seoDesc: tr.seoDesc,
-        },
+        update: data,
+        create: { tourId: record.id, locale, ...data },
       });
     }
 
@@ -77,7 +70,16 @@ async function main() {
 
     await prisma.itineraryDay.deleteMany({ where: { tourId: record.id } });
     for (const day of tour.itinerary) {
-      await prisma.itineraryDay.create({ data: { tourId: record.id, ...day } });
+      await prisma.itineraryDay.create({
+        data: {
+          tourId: record.id,
+          day: day.day,
+          titleFr: day.titleFr,
+          titleEn: day.titleEn,
+          bodyFr: day.bodyFr,
+          bodyEn: day.bodyEn,
+        },
+      });
     }
 
     await prisma.faq.deleteMany({ where: { tourId: record.id } });

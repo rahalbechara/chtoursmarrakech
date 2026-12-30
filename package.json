@@ -11,7 +11,7 @@
     "test": "node --import tsx --test src/lib/redirects.test.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
-    "db:seed": "tsx prisma/seed.ts",
+    "db:seed": "node --env-file=.env --import tsx prisma/seed.ts",
     "images:optimize": "tsx scripts/optimize-images.ts"
   },
   "dependencies": {
