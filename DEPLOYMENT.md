@@ -64,6 +64,12 @@ and ensure `public/` and `.next/static/` are available as Next standalone expect
 - [ ] Google Search Console + Bing Webmaster Tools: submit sitemap, check indexation/redirect coverage.
 - [ ] Confirm robots/WAF do not block Googlebot, Bingbot, OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot.
 
+## 5b) Database troubleshooting
+- `P1000: Authentication failed` can mean either a wrong password **or** the client IP is not allowed by the MySQL user's host setting on Hostinger. Check Hostinger → MySQL Databases → user host / Remote MySQL, and whitelist the machine running `npm run db:migrate` (running migrations on the Hostinger server itself avoids remote-IP issues).
+- Special characters in the MySQL password (`/`, `?`, `#`, `@`, `:`) must be percent-encoded in `DATABASE_URL` (e.g. `/` → `%2F`, `?` → `%3F`). Verify parsing with `node -e "console.log(new URL(process.env.DATABASE_URL).username)"`.
+- Prisma CLI reads `.env`; Next.js reads `.env.local` (and `.env`). Keep both in sync when changing `DATABASE_URL`, then restart the Node app.
+- After connecting, run `npm run db:migrate` then `npm run db:seed` so the admin dashboard shows the 17 tours.
+
 ## 6) Rollback
 - Restore old document root / previous PM2 process.
 - Keep DB migrations backward-safe; take DB backup before `prisma migrate deploy`.
